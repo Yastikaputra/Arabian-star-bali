@@ -41,6 +41,7 @@
                     'Catalog & Media' => [
                         ['route' => 'admin.packages.index', 'match' => 'admin.packages.*', 'label' => 'Tour Packages'],
                         ['route' => 'admin.vehicles.index', 'match' => 'admin.vehicles.*', 'label' => 'Vehicle Fleet'],
+                        ['route' => 'admin.drivers.index', 'match' => 'admin.drivers.*', 'label' => 'Drivers Team'],
                         ['route' => 'admin.airport-zones.index', 'match' => 'admin.airport-zones.*', 'label' => 'Airport Transfer Rates'],
                         ['route' => 'admin.gallery.index', 'match' => 'admin.gallery.*', 'label' => 'Gallery'],
                         ['route' => 'admin.reviews.index', 'match' => 'admin.reviews.*', 'label' => 'Reviews'],

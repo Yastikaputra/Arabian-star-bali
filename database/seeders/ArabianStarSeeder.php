@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\AirportTransferZone;
+use App\Models\Driver;
 use App\Models\GalleryItem;
 use App\Models\Review;
 use App\Models\TourPackage;
@@ -23,6 +24,7 @@ class ArabianStarSeeder extends Seeder
         $this->seedAirportZones();
         $this->seedGallery();
         $this->seedReviews();
+        $this->seedDrivers();
     }
 
     private function seedAdmin(): void
@@ -895,5 +897,87 @@ class ArabianStarSeeder extends Seeder
                 'sort_order' => 1,
             ]
         );
+    }
+
+    private function seedDrivers(): void
+    {
+        $drivers = [
+            [
+                'name' => 'Lead Coordinator [Placeholder]',
+                'role_en' => 'Driver Team Coordinator',
+                'role_ar' => 'منسق فريق السائقين',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => true,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'name' => 'Driver Profile 01 [Placeholder]',
+                'role_en' => 'Private Tour Driver',
+                'role_ar' => 'سائق جولات خاصة',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => false,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'name' => 'Driver Profile 02 [Placeholder]',
+                'role_en' => 'Private Tour Driver',
+                'role_ar' => 'سائق جولات خاصة',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => false,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 3,
+            ],
+            [
+                'name' => 'Driver Profile 03 [Placeholder]',
+                'role_en' => 'Airport & Charter Driver',
+                'role_ar' => 'سائق المطار والتنقلات',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => false,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 4,
+            ],
+            [
+                'name' => 'Driver Profile 04 [Placeholder]',
+                'role_en' => 'Family MPV Driver',
+                'role_ar' => 'سائق سيارات العائلات',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => false,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 5,
+            ],
+            [
+                'name' => 'Driver Profile 05 [Placeholder]',
+                'role_en' => 'Executive Minibus Driver',
+                'role_ar' => 'سائق الحافلات السياحية',
+                'languages_en' => 'English, Indonesian',
+                'languages_ar' => 'الإنجليزية، الإندونيسية',
+                'photo' => null,
+                'is_lead' => false,
+                'is_placeholder' => true,
+                'is_active' => true,
+                'sort_order' => 6,
+            ],
+        ];
+
+        foreach ($drivers as $driver) {
+            Driver::query()->updateOrCreate(['name' => $driver['name']], $driver);
+        }
     }
 }

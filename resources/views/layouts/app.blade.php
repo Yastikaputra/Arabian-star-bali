@@ -409,6 +409,16 @@
         </div>
     </footer>
 
+    {{-- Scroll-to-Top Floating Button (matching balihiredriver.com bottom-start) --}}
+    <button id="scroll-to-top"
+            type="button"
+            aria-label="{{ __('site.drivers.scroll_top') }}"
+            class="hidden fixed bottom-5 start-5 z-40 w-11 h-11 rounded-full bg-[#7A5406]/90 text-white shadow-[0_3px_10px_rgba(0,0,0,0.28)] hover:bg-[#7A5406] items-center justify-center transition-opacity">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
     {{-- Floating Official WhatsApp Button --}}
     <a href="{{ $waGeneralUrl }}"
        target="_blank"

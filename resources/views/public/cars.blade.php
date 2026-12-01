@@ -56,10 +56,13 @@
 
                             <div class="w-20 h-[2px] bg-[#E0B34E] mx-auto my-4" aria-hidden="true"></div>
 
-                            <div class="space-y-2 text-sm text-[#3A3122] mb-6">
+                            <div class="space-y-1.5 text-sm text-[#3A3122] mb-6">
+                                <p><span class="text-[#6B6251]">{{ __('site.cars.half_day_label') }}:</span> {{ __('site.cars.half_day_value') }}</p>
+                                <p><span class="text-[#6B6251]">{{ __('site.cars.overtime_label') }}:</span> {{ __('site.cars.overtime_value') }}</p>
                                 <p><span class="text-[#6B6251]">{{ __('site.cars.passengers') }}:</span> <strong>{{ $passengers }}</strong></p>
                                 <p><span class="text-[#6B6251]">{{ __('site.cars.luggage') }}:</span> <strong>{{ $luggage }}</strong></p>
                                 <p><span class="text-[#6B6251]">{{ __('site.cars.transmission') }}:</span> {{ $transmission }}</p>
+                                <p class="font-medium text-[#7A5406]">{{ __('site.cars.included_note') }}</p>
                                 @if(!empty($facilities))
                                     <p class="text-xs text-[#5A503E] pt-1">
                                         {{ implode(' · ', $facilities) }}
@@ -80,6 +83,25 @@
                         </div>
                     </article>
                 @endforeach
+            </div>
+
+            {{-- Charter & Coverage Area Policy Section (modeled on balihiredriver.com cars page) --}}
+            <div class="mt-14 pt-12 border-t border-[#ECE4D3]">
+                <h2 class="font-heading text-2xl sm:text-3xl text-[#7A5406] text-center mb-8">{{ __('site.cars.policy_title') }}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-[#FAF6EC] border border-[#E8DFCE] rounded-[6px] p-6">
+                        <h3 class="font-heading text-lg text-[#2B2418] mb-2">{{ __('site.cars.policy_coverage_title') }}</h3>
+                        <p class="text-sm text-[#4A4235] leading-relaxed">{{ __('site.cars.policy_coverage_body') }}</p>
+                    </div>
+                    <div class="bg-[#FAF6EC] border border-[#E8DFCE] rounded-[6px] p-6">
+                        <h3 class="font-heading text-lg text-[#2B2418] mb-2">{{ __('site.cars.policy_hours_title') }}</h3>
+                        <p class="text-sm text-[#4A4235] leading-relaxed">{{ __('site.cars.policy_hours_body') }}</p>
+                    </div>
+                    <div class="bg-[#FAF6EC] border border-[#E8DFCE] rounded-[6px] p-6">
+                        <h3 class="font-heading text-lg text-[#2B2418] mb-2">{{ __('site.cars.policy_remote_title') }}</h3>
+                        <p class="text-sm text-[#4A4235] leading-relaxed">{{ __('site.cars.policy_remote_body') }}</p>
+                    </div>
+                </div>
             </div>
         @endif
     </section>

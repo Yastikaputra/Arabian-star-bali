@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AirportZoneController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DriverController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -43,6 +44,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('reviews', ReviewController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::patch('reviews/{review}/toggle-active', [ReviewController::class, 'toggleActive'])->name('reviews.toggle-active');
+
+        Route::resource('drivers', DriverController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::patch('drivers/{driver}/toggle-active', [DriverController::class, 'toggleActive'])->name('drivers.toggle-active');
 
         Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::patch('messages/{message}/read', [ContactMessageController::class, 'markRead'])->name('messages.read');

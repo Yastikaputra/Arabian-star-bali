@@ -111,6 +111,25 @@ document.addEventListener('DOMContentLoaded', () => {
     setupDropdown('lang-dropdown-btn', 'lang-dropdown-menu', 'lang-dropdown-wrapper');
     setupDropdown('currency-dropdown-btn', 'currency-dropdown-menu', 'currency-dropdown-wrapper');
 
+    // Scroll-to-top button
+    const scrollTopBtn = document.getElementById('scroll-to-top');
+    if (scrollTopBtn) {
+        const toggleScrollBtn = () => {
+            if (window.scrollY > 360) {
+                scrollTopBtn.classList.remove('hidden');
+                scrollTopBtn.classList.add('inline-flex');
+            } else {
+                scrollTopBtn.classList.add('hidden');
+                scrollTopBtn.classList.remove('inline-flex');
+            }
+        };
+        window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+        toggleScrollBtn();
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+    }
+
     // 4. Mobile Navigation Drawer (Accessible + Escape + Focus return)
     const menuTrigger = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-nav-drawer');

@@ -169,7 +169,22 @@
                 @endforeach
             </div>
 
-            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto mt-10">
+            {{-- Bali Destination Photo Collage (matching balihiredriver.com tour showcase strip) --}}
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12" data-reveal>
+                @foreach([
+                    ['src' => 'images/packages/ubud-highlights.jpg', 'alt' => 'Tegallalang Ubud'],
+                    ['src' => 'images/packages/kintamani-volcano.jpg', 'alt' => 'Mount Batur Kintamani'],
+                    ['src' => 'images/packages/nusa-penida-west.jpg', 'alt' => 'Kelingking Beach Nusa Penida'],
+                    ['src' => 'images/gallery/tirta-empul.jpg', 'alt' => 'Tirta Empul Bali'],
+                ] as $destImg)
+                    <a href="{{ route('gallery.index', ['locale' => $currentLocale, 'category' => 'bali_destinations']) }}"
+                       class="block bg-white p-1.5 shadow-[0_3px_14px_rgba(43,36,24,0.12)] transition-transform duration-300 hover:-translate-y-1">
+                        <img src="{{ asset($destImg['src']) }}" alt="{{ $destImg['alt'] }}" width="1000" height="747" loading="lazy" class="w-full aspect-[4/3] object-cover">
+                    </a>
+                @endforeach
+            </div>
+
+            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto mt-8">
                 {{ __('site.tour_band.summary') }}
             </p>
         </div>
@@ -269,4 +284,75 @@
             @endif
         </div>
     </section>
+
+    {{-- 9. Our Team Drivers (modeled on balihiredriver.com circular portrait grid) --}}
+    @if($drivers->isNotEmpty())
+        @php
+            $leadDrivers = $drivers->where('is_lead', true);
+            $teamDrivers = $drivers->where('is_lead', false);
+        @endphp
+        <section class="bg-white border-t border-[#ECE4D3] py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
+                    <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.drivers.heading') }}</h2>
+                    <div class="section-divider"></div>
+                    <p class="text-xs sm:text-sm text-[#6B6251] mt-4 leading-relaxed">{{ __('site.drivers.subheading') }}</p>
+                </div>
+
+                @if($leadDrivers->isNotEmpty())
+                    <div class="flex flex-wrap justify-center gap-8 mb-10">
+                        @foreach($leadDrivers as $driver)
+                            <div data-reveal class="text-center max-w-[200px]">
+                                @if($driver->photoUrl())
+                                    <img src="{{ $driver->photoUrl() }}" alt="{{ $driver->name }}" width="144" height="144" loading="lazy"
+                                         class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full object-cover border-2 border-[#E0B34E] mb-3 shadow-sm">
+                                @else
+                                    <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-[#FAF6EC] border-2 border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
+                                        <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                        </svg>
+                                    </div>
+                                @endif
+                                <h3 class="font-heading text-base font-semibold text-[#2B2418] uppercase tracking-wide">{{ $driver->name }}</h3>
+                                <p class="text-xs font-medium text-[#7A5406] mt-0.5">{{ $driver->localized('role', $currentLocale) }}</p>
+                                <p class="text-[11px] text-[#6B6251] mt-0.5">{{ $driver->localized('languages', $currentLocale) }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if($teamDrivers->isNotEmpty())
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 justify-items-center">
+                        @foreach($teamDrivers as $driver)
+                            <div data-reveal class="text-center max-w-[160px]">
+                                @if($driver->photoUrl())
+                                    <img src="{{ $driver->photoUrl() }}" alt="{{ $driver->name }}" width="120" height="120" loading="lazy"
+                                         class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full object-cover border border-[#E0B34E] mb-3 shadow-sm">
+                                @else
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-[#FAF6EC] border border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
+                                        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                        </svg>
+                                    </div>
+                                @endif
+                                <h3 class="text-xs sm:text-sm font-semibold text-[#2B2418]">{{ $driver->name }}</h3>
+                                <p class="text-[11px] text-[#7A5406] mt-0.5">{{ $driver->localized('role', $currentLocale) }}</p>
+                                <p class="text-[11px] text-[#6B6251] mt-0.5">{{ $driver->localized('languages', $currentLocale) }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                @php
+                    $ratedReviews = $realReviews->whereNotNull('rating');
+                @endphp
+                @if($ratedReviews->isNotEmpty())
+                    <div class="mt-12 pt-6 border-t border-[#ECE4D3] text-center text-sm text-[#2B2418]">
+                        <span class="font-semibold text-[#7A5406]">{{ number_format($ratedReviews->avg('rating'), 1) }} / 5</span>
+                        <span class="text-[#6B6251]">({{ $ratedReviews->count() }} {{ $currentLocale === 'ar' ? 'تقييمات موثقة' : 'verified reviews' }})</span>
+                    </div>
+                @endif
+            </div>
+        </section>
+    @endif
 @endsection

@@ -33,6 +33,12 @@ return [
         'cta' => 'Explore Tour Packages',
     ],
 
+    'drivers' => [
+        'heading' => 'Our Team Drivers',
+        'subheading' => 'Placeholder driver roster below can be replaced with verified driver photos, names, and spoken languages in Admin Dashboard.',
+        'scroll_top' => 'Scroll to top',
+    ],
+
     // Navigation
     'nav' => [
         'home' => 'Home',
@@ -208,9 +214,21 @@ return [
         'transmission' => 'Transmission',
         'facilities' => 'Facilities',
         'rate_label' => 'Sample Rate',
+        'half_day_label' => 'Half Day',
+        'half_day_value' => 'On Request',
+        'overtime_label' => 'Overtime',
+        'overtime_value' => '10% per hour (sample rate)',
+        'included_note' => 'Driver & Fuel Included',
         'book_car' => 'Book This Car',
         'empty_title' => 'No vehicles currently listed',
         'empty_body' => 'Check back shortly or contact us on WhatsApp for available vehicle options.',
+        'policy_title' => 'Charter & Coverage Area Policy',
+        'policy_coverage_title' => 'Standard Pickup & Drop-Off Areas',
+        'policy_coverage_body' => 'Standard day charter rates apply for pickups and sightseeing within Kuta, Seminyak, Canggu, Nusa Dua, Jimbaran, Sanur, Uluwatu, and Ubud.',
+        'policy_hours_title' => 'Driver Working Hours & Overtime',
+        'policy_hours_body' => 'Full-day private charters cover up to 10 consecutive hours per day. Extended hours can be arranged with your driver based on the agreed confirmation rate.',
+        'policy_remote_title' => 'Remote Area Routes (North, East & West Bali)',
+        'policy_remote_body' => 'Full-day routes reaching Lovina, Bedugul, Munduk, Karangasem, or West Bali may carry an additional fuel allowance confirmed upfront via WhatsApp before departure.',
     ],
 
     // Gallery Page

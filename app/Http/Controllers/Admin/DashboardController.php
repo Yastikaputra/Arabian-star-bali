@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AirportTransferZone;
 use App\Models\ContactMessage;
+use App\Models\Driver;
 use App\Models\GalleryItem;
 use App\Models\Review;
 use App\Models\TourPackage;
@@ -21,6 +22,7 @@ class DashboardController extends Controller
             'totalPackagesCount' => TourPackage::count(),
             'activeVehiclesCount' => Vehicle::active()->count(),
             'totalVehiclesCount' => Vehicle::count(),
+            'driversCount' => Driver::active()->count(),
             'galleryCount' => GalleryItem::active()->count(),
             'transferZonesCount' => AirportTransferZone::active()->count(),
             'reviewsCount' => Review::where('is_placeholder', false)->active()->count(),

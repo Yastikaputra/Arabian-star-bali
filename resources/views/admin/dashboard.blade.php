@@ -57,6 +57,11 @@
             <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $reviewsCount }}</p>
         </a>
 
+        <a href="{{ route('admin.drivers.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
+            <span class="text-xs text-[#A79F8B]">Drivers Team Profiles</span>
+            <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $driversCount }}</p>
+        </a>
+
         <a href="{{ route('admin.messages.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
             <span class="text-xs text-[#A79F8B]">Unread Contact Inquiries</span>
             <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $unreadMessagesCount }}</p>

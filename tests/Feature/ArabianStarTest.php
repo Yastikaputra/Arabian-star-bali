@@ -102,9 +102,12 @@ class ArabianStarTest extends TestCase
     {
         $en = $this->get('/en');
         $en->assertSee('Customer review will be displayed here');
+        $en->assertSee('Our Team Drivers');
+        $en->assertDontSee('BOOK DIRECT');
 
         $ar = $this->get('/ar');
         $ar->assertSee('سيتم عرض تقييمات العملاء هنا');
+        $ar->assertSee('فريق السائقين لدينا');
     }
 
     public function test_contact_form_validates_and_saves_message(): void

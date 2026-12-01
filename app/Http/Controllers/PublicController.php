@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AirportTransferZone;
 use App\Models\ContactMessage;
+use App\Models\Driver;
 use App\Models\GalleryItem;
 use App\Models\Review;
 use App\Models\TourPackage;
@@ -27,7 +28,12 @@ class PublicController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.home', compact('popularPackages', 'reviews'));
+        $drivers = Driver::active()
+            ->orderByDesc('is_lead')
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.home', compact('popularPackages', 'reviews', 'drivers'));
     }
 
     public function packages(Request $request): View
