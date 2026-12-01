@@ -1,0 +1,196 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\ContactMessage;
+use App\Models\TourPackage;
+use App\Models\User;
+use App\Models\Vehicle;
+use App\Models\WebsiteSetting;
+use Database\Seeders\ArabianStarSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ArabianStarTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(ArabianStarSeeder::class);
+    }
+
+    public function test_root_redirects_to_english_homepage(): void
+    {
+        $response = $this->get('/');
+        $response->assertRedirect('/en');
+    }
+
+    public function test_all_english_and_arabic_public_pages_render_with_proper_direction(): void
+    {
+        $paths = [
+            '',
+            '/packages',
+            '/packages/ubud-highlights-day-tour',
+            '/cars',
+            '/gallery',
+            '/about',
+            '/airport-transfer',
+            '/how-to-book',
+            '/contact',
+        ];
+
+        foreach ($paths as $path) {
+            $en = $this->get('/en' . $path);
+            $en->assertStatus(200);
+            $en->assertSee('lang="en"', false);
+            $en->assertSee('dir="ltr"', false);
+
+            $ar = $this->get('/ar' . $path);
+            $ar->assertStatus(200);
+            $ar->assertSee('lang="ar"', false);
+            $ar->assertSee('dir="rtl"', false);
+        }
+    }
+
+    public function test_language_switcher_preserves_current_route_and_query(): void
+    {
+        $response = $this->get('/en/packages?category=bali_full_day');
+        $response->assertStatus(200);
+        $response->assertSee('/ar/packages?category=bali_full_day', false);
+    }
+
+    public function test_packages_filtering_sorting_and_empty_state(): void
+    {
+        $filtered = $this->get('/en/packages?category=nusa_penida&sort=price_asc');
+        $filtered->assertStatus(200);
+        $filtered->assertSee('Nusa Penida West Tour');
+        $filtered->assertDontSee('Ubud Highlights Day Tour');
+
+        $empty = $this->get('/en/packages?q=nonexistent-tour-xyz');
+        $empty->assertStatus(200);
+        $empty->assertSee('No matching packages found');
+    }
+
+    public function test_package_detail_renders_whatsapp_booking_link(): void
+    {
+        $response = $this->get('/en/packages/ubud-highlights-day-tour');
+        $response->assertStatus(200);
+        $response->assertSee('Ubud Highlights Day Tour');
+        $response->assertSee('https://wa.me/6280000000000?text=', false);
+        $response->assertSee('Tegallalang Rice Terrace');
+    }
+
+    public function test_cars_page_lists_all_six_seeded_vehicles(): void
+    {
+        $response = $this->get('/en/cars');
+        $response->assertStatus(200);
+        foreach ([
+            'Toyota Avanza',
+            'Toyota Innova Reborn',
+            'Toyota Innova Zenix',
+            'Toyota Hiace Commuter',
+            'Toyota Hiace Premio',
+            'Toyota Alphard',
+        ] as $carName) {
+            $response->assertSee($carName);
+        }
+    }
+
+    public function test_reviews_placeholder_never_shows_fabricated_testimonials(): void
+    {
+        $en = $this->get('/en');
+        $en->assertSee('Customer review will be displayed here');
+
+        $ar = $this->get('/ar');
+        $ar->assertSee('سيتم عرض تقييمات العملاء هنا');
+    }
+
+    public function test_contact_form_validates_and_saves_message(): void
+    {
+        $invalid = $this->post('/en/contact', []);
+        $invalid->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
+
+        $valid = $this->post('/en/contact', [
+            'name' => 'Tariq Al Mansoor',
+            'email' => 'tariq@example.com',
+            'phone' => '+971500000000',
+            'subject' => 'Family Bali Itinerary',
+            'message' => 'Looking for a 4-day private car with driver in July.',
+        ]);
+        $valid->assertRedirect();
+        $valid->assertSessionHas('contact_success');
+
+        $this->assertDatabaseHas('contact_messages', [
+            'email' => 'tariq@example.com',
+            'subject' => 'Family Bali Itinerary',
+            'locale' => 'en',
+        ]);
+    }
+
+    public function test_sitemap_xml_returns_valid_response(): void
+    {
+        $response = $this->get('/sitemap.xml');
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'application/xml');
+        $response->assertSee('/en/packages/ubud-highlights-day-tour', false);
+        $response->assertSee('/ar/packages/ubud-highlights-day-tour', false);
+    }
+
+    public function test_currency_defaults_to_usd_in_en_and_ar_and_supports_switching(): void
+    {
+        $enHome = $this->get('/en');
+        $enHome->assertStatus(200);
+        $enHome->assertSee('$47'); // 750,000 IDR / 16,000
+
+        $arHome = $this->get('/ar');
+        $arHome->assertStatus(200);
+        $arHome->assertSee('47 دولار');
+
+        $this->from('/en/cars')->get('/currency/SAR')->assertRedirect('/en/cars');
+        $this->get('/en/cars')->assertSee('SAR ');
+
+        $this->from('/ar/cars')->get('/currency/IDR')->assertRedirect('/ar/cars');
+        $this->get('/ar/cars')->assertSee('650,000 روبية');
+    }
+
+    public function test_admin_authentication_and_crud_operations(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
+
+        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertStatus(200)
+            ->assertSee('Dashboard Overview');
+
+        $pkg = TourPackage::firstOrFail();
+        $initialActive = $pkg->is_active;
+
+        $this->actingAs($admin)
+            ->patch("/admin/packages/{$pkg->id}/toggle-active")
+            ->assertRedirect();
+
+        $this->assertNotEquals($initialActive, $pkg->fresh()->is_active);
+
+        $vehicle = Vehicle::firstOrFail();
+        $this->actingAs($admin)
+            ->patch("/admin/vehicles/{$vehicle->id}/toggle-active")
+            ->assertRedirect();
+        $this->assertFalse($vehicle->fresh()->is_active);
+
+        $this->actingAs($admin)
+            ->put('/admin/settings', [
+                'settings' => [
+                    'whatsapp_number' => ['en' => '6281234567890'],
+                    'whatsapp_display' => ['en' => '+62 812-3456-7890', 'ar' => '+62 812-3456-7890'],
+                ],
+                'whatsapp_is_placeholder' => '0',
+            ])
+            ->assertRedirect();
+
+        $this->assertEquals('6281234567890', WebsiteSetting::val('whatsapp_number', 'en'));
+    }
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="{{ $currentLocale }}" dir="{{ $isRtl ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    @php
+        $seoTitle = $metaTitle ?? \App\Models\WebsiteSetting::val('seo_title', $currentLocale, 'Arabian Star Bali');
+        $seoDesc = $metaDescription ?? \App\Models\WebsiteSetting::val('seo_description', $currentLocale, '');
+        $gaId = \App\Models\WebsiteSetting::val('google_analytics_id', 'en', '');
+        $waGeneralUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::generalMessage($currentLocale));
+        $waDisplay = \App\Services\WhatsAppService::displayNumber($currentLocale);
+        $contactEmail = \App\Models\WebsiteSetting::val('contact_email', $currentLocale);
+        $enUrl = \App\Support\SiteHelper::switchLocaleUrl('en');
+        $arUrl = \App\Support\SiteHelper::switchLocaleUrl('ar');
+        $isHome = request()->routeIs('home');
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDesc }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="alternate" hreflang="en" href="{{ url($enUrl) }}">
+    <link rel="alternate" hreflang="ar" href="{{ url($arUrl) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ url($enUrl) }}">
+
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDesc }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/hero/uluwatu-sunset.jpg') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Marcellus&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @if(!empty($gaId))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($gaId));
+        </script>
+    @endif
+</head>
+<body class="bg-white text-[#2B2418] antialiased selection:bg-[#E0B34E] selection:text-[#1D180F] min-h-screen flex flex-col">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded focus:bg-[#E0B34E] focus:text-[#1D180F] focus:font-semibold">
+        {{ __('site.nav.skip_to_content') }}
+    </a>
+
+    {{-- Header: Transparent at scroll=0 on Homepage -> Solid White with shadow on scroll; Sticky White on inner pages --}}
+    <header id="site-header"
+            data-transparent-hero="{{ $isHome ? 'true' : 'false' }}"
+            class="{{ $isHome ? 'fixed top-0 inset-x-0 z-40 bg-transparent text-white' : 'sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E8DFCE] text-[#2B2418]' }} transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="{{ route('home', ['locale' => $currentLocale]) }}" class="min-w-0 shrink">
+                <x-brand-logo :tone="$isHome ? 'light' : 'dark'" />
+            </a>
+
+            {{-- Desktop Navigation --}}
+            <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+                @php
+                    $navLinks = [
+                        ['route' => 'home', 'label' => __('site.nav.home'), 'match' => 'home'],
+                        ['route' => 'packages.index', 'label' => __('site.nav.packages'), 'match' => 'packages.*'],
+                        ['route' => 'cars.index', 'label' => __('site.nav.cars'), 'match' => 'cars.*'],
+                        ['route' => 'gallery.index', 'label' => __('site.nav.gallery'), 'match' => 'gallery.*'],
+                        ['route' => 'about', 'label' => __('site.nav.about'), 'match' => 'about'],
+                        ['route' => 'contact.index', 'label' => __('site.nav.contact'), 'match' => 'contact.*'],
+                    ];
+                @endphp
+
+                @foreach($navLinks as $item)
+                    @php $active = request()->routeIs($item['match']); @endphp
+                    <a href="{{ route($item['route'], ['locale' => $currentLocale]) }}"
+                       data-nav-link
+                       data-active="{{ $active ? 'true' : 'false' }}"
+                       class="px-3.5 py-2 rounded-[4px] text-sm font-medium tracking-wide uppercase transition-colors {{ $active ? 'bg-[#E0B34E] text-[#1D180F] font-semibold' : ($isHome ? 'text-white hover:bg-[#E0B34E] hover:text-[#1D180F]' : 'text-[#2B2418] hover:bg-[#FAF6EC] hover:text-[#7A5406]') }}"
+                       @if($active) aria-current="page" @endif>
+                        {{ $item['label'] }}
+                    </a>
+                @endforeach
+            </nav>
+
+            {{-- Currency Dropdown + Language Flag Dropdown + Book on WhatsApp + Mobile Menu Trigger --}}
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div class="relative hidden sm:block" id="currency-dropdown-wrapper">
+                    <button id="currency-dropdown-btn"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="currency-dropdown-menu"
+                            aria-label="{{ $currentLocale === 'ar' ? 'تغيير العملة' : 'Change currency' }}"
+                            class="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#FAF6EC] border border-[#E5DEC9] text-[#2B2418] text-xs font-semibold hover:border-[#7A5406] transition-colors">
+                        <span>{{ $activeCurrency ?? 'USD' }}</span>
+                        <svg class="w-3.5 h-3.5 text-[#7A5406] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+
+                    <div id="currency-dropdown-menu"
+                         role="menu"
+                         aria-labelledby="currency-dropdown-btn"
+                         class="hidden absolute end-0 mt-1.5 w-36 bg-white border border-[#E5DEC9] rounded-[6px] shadow-lg py-1 z-50 text-[#2B2418]">
+                        @foreach([
+                            'USD' => ['en' => 'USD ($)', 'ar' => 'USD (دولار)'],
+                            'SAR' => ['en' => 'SAR (ر.س)', 'ar' => 'SAR (ر.س)'],
+                            'AED' => ['en' => 'AED (د.إ)', 'ar' => 'AED (د.إ)'],
+                            'IDR' => ['en' => 'IDR (Rp)', 'ar' => 'IDR (روبية)'],
+                        ] as $currCode => $currLabels)
+                            <a href="{{ route('currency.switch', ['currency' => $currCode]) }}"
+                               role="menuitem"
+                               class="min-h-[38px] px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-medium hover:bg-[#FAF6EC] {{ ($activeCurrency ?? 'USD') === $currCode ? 'bg-[#FAF6EC] text-[#7A5406] font-semibold' : '' }}">
+                                <span>{{ $currLabels[$currentLocale] ?? $currLabels['en'] }}</span>
+                                @if(($activeCurrency ?? 'USD') === $currCode)
+                                    <span class="text-[#7A5406]" aria-hidden="true">&#10003;</span>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="relative" id="lang-dropdown-wrapper">
+                    <button id="lang-dropdown-btn"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="lang-dropdown-menu"
+                            aria-label="{{ $currentLocale === 'ar' ? 'تغيير اللغة' : 'Change language' }}"
+                            class="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[4px] bg-[#FAF6EC] border border-[#E5DEC9] text-[#2B2418] text-xs font-semibold hover:border-[#7A5406] transition-colors">
+                        @if($currentLocale === 'ar')
+                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
+                                <rect width="24" height="5.33" y="0" fill="#00732F"/>
+                                <rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/>
+                                <rect width="24" height="5.33" y="10.67" fill="#000000"/>
+                                <rect width="6.5" height="16" x="0" y="0" fill="#FF0000"/>
+                            </svg>
+                            <span>AR</span>
+                        @else
+                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 60 36" aria-hidden="true">
+                                <clipPath id="uk-clip-btn"><rect width="60" height="36"/></clipPath>
+                                <g clip-path="url(#uk-clip-btn)">
+                                    <rect width="60" height="36" fill="#012169"/>
+                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="7"/>
+                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/>
+                                    <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="11"/>
+                                    <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/>
+                                </g>
+                            </svg>
+                            <span>EN</span>
+                        @endif
+                        <svg class="w-3.5 h-3.5 text-[#7A5406] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+
+                    <div id="lang-dropdown-menu"
+                         role="menu"
+                         aria-labelledby="lang-dropdown-btn"
+                         class="hidden absolute end-0 mt-1.5 w-40 bg-white border border-[#E5DEC9] rounded-[6px] shadow-lg py-1 z-50 text-[#2B2418]">
+                        <a href="{{ $enUrl }}"
+                           role="menuitem"
+                           class="min-h-[40px] px-3 py-2 flex items-center justify-between gap-2 text-xs font-medium hover:bg-[#FAF6EC] {{ $currentLocale === 'en' ? 'bg-[#FAF6EC] text-[#7A5406] font-semibold' : '' }}">
+                            <span class="inline-flex items-center gap-2">
+                                <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 60 36" aria-hidden="true">
+                                    <rect width="60" height="36" fill="#012169"/>
+                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="7"/>
+                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/>
+                                    <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="11"/>
+                                    <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/>
+                                </svg>
+                                <span>English</span>
+                            </span>
+                            @if($currentLocale === 'en')
+                                <span class="text-[#7A5406]" aria-hidden="true">&#10003;</span>
+                            @endif
+                        </a>
+                        <a href="{{ $arUrl }}"
+                           role="menuitem"
+                           class="min-h-[40px] px-3 py-2 flex items-center justify-between gap-2 text-xs font-medium hover:bg-[#FAF6EC] {{ $currentLocale === 'ar' ? 'bg-[#FAF6EC] text-[#7A5406] font-semibold' : '' }}">
+                            <span class="inline-flex items-center gap-2">
+                                <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="5.33" y="0" fill="#00732F"/>
+                                    <rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/>
+                                    <rect width="24" height="5.33" y="10.67" fill="#000000"/>
+                                    <rect width="6.5" height="16" x="0" y="0" fill="#FF0000"/>
+                                </svg>
+                                <span>العربية</span>
+                            </span>
+                            @if($currentLocale === 'ar')
+                                <span class="text-[#7A5406]" aria-hidden="true">&#10003;</span>
+                            @endif
+                        </a>
+                    </div>
+                </div>
+
+                <a href="{{ $waGeneralUrl }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-wa-track="navbar"
+                   class="hidden sm:inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-[4px] bg-[#E0B34E] text-[#1D180F] text-sm font-semibold hover:bg-[#F3D88A] transition-colors">
+                    {{ __('site.nav.book_whatsapp') }}
+                </a>
+
+                <button id="mobile-menu-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="mobile-nav-drawer"
+                        aria-label="{{ __('site.nav.menu') }}"
+                        class="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-2.5 sm:px-3 py-2 rounded-[4px] border text-xs sm:text-sm font-medium shrink-0 transition-colors {{ $isHome ? 'bg-black/35 text-white border-white/35' : 'bg-[#FAF6EC] text-[#2B2418] border-[#DFD5C0]' }}">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <span>{{ __('site.nav.menu') }}</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    {{-- Mobile Navigation Drawer (Warm Light Ivory) --}}
+    <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="{{ __('site.nav.menu') }}">
+        <div id="mobile-menu-backdrop" class="fixed inset-0 bg-[#2B2418]/50"></div>
+        <div class="fixed inset-y-0 end-0 w-full max-w-xs bg-white text-[#2B2418] p-6 flex flex-col overflow-y-auto shadow-xl">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#E8DFCE]">
+                <x-brand-logo tone="dark" />
+                <button id="mobile-menu-close"
+                        type="button"
+                        aria-label="{{ __('site.nav.close_menu') }}"
+                        class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[4px] bg-[#FAF6EC] text-[#2B2418] hover:text-[#7A5406]">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5 mb-6">
+                @foreach($navLinks as $item)
+                    @php $active = request()->routeIs($item['match']); @endphp
+                    <a href="{{ route($item['route'], ['locale' => $currentLocale]) }}"
+                       class="min-h-[44px] px-4 py-2.5 rounded-[4px] text-base font-medium flex items-center {{ $active ? 'bg-[#E0B34E] text-[#1D180F] font-semibold' : 'text-[#2B2418] hover:bg-[#FAF6EC]' }}">
+                        {{ $item['label'] }}
+                    </a>
+                @endforeach
+                <div class="my-2 border-t border-[#E8DFCE]"></div>
+                <a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}"
+                   class="min-h-[44px] px-4 py-2.5 rounded-[4px] text-sm font-medium flex items-center text-[#5A503E] hover:text-[#7A5406] hover:bg-[#FAF6EC]">
+                    {{ __('site.nav.airport_transfer') }}
+                </a>
+                <a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}"
+                   class="min-h-[44px] px-4 py-2.5 rounded-[4px] text-sm font-medium flex items-center text-[#5A503E] hover:text-[#7A5406] hover:bg-[#FAF6EC]">
+                    {{ __('site.nav.how_to_book') }}
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-4 border-t border-[#E8DFCE] space-y-3">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-[#7A705D] mb-2">
+                        {{ $currentLocale === 'ar' ? 'العملة' : 'Currency' }}
+                    </p>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        @foreach(\App\Support\SiteHelper::CURRENCIES as $currCode)
+                            <a href="{{ route('currency.switch', ['currency' => $currCode]) }}"
+                               class="min-h-[38px] inline-flex items-center justify-center rounded-[4px] border text-xs font-semibold {{ ($activeCurrency ?? 'USD') === $currCode ? 'bg-[#E0B34E] text-[#1D180F] border-[#E0B34E]' : 'bg-[#FAF6EC] text-[#2B2418] border-[#E5DEC9]' }}">
+                                {{ $currCode }}
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+                <a href="{{ $waGeneralUrl }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-wa-track="mobile_drawer"
+                   class="btn-gold w-full">
+                    {{ __('site.nav.book_whatsapp') }}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {{-- Main Content --}}
+    <main id="main-content" class="flex-1 bg-white">
+        @yield('content')
+    </main>
+
+    {{-- Pre-Footer Gold Contact Band --}}
+    <section class="bg-[#E0B34E] text-[#1D180F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
+            <p class="text-base sm:text-xl font-medium">
+                {{ __('site.call_whatsapp_label') }}:
+                <a href="{{ $waGeneralUrl }}" target="_blank" rel="noopener noreferrer" data-wa-track="prefooter" class="font-bold underline-offset-4 hover:underline" dir="ltr">
+                    {{ $waDisplay }}
+                </a>
+            </p>
+            <a href="{{ route('contact.index', ['locale' => $currentLocale]) }}"
+               class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-[4px] border-2 border-[#1D180F] text-sm font-semibold text-[#1D180F] hover:bg-[#1D180F] hover:text-white transition-colors">
+                {{ __('site.send_email_cta') }}
+            </a>
+        </div>
+    </section>
+
+    {{-- Warm Champagne Ivory 3-Column Footer (Zero heavy black) --}}
+    <footer class="bg-[#F6F0E4] text-[#2B2418] border-t border-[#E8DFCE]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                {{-- Column 1: Official Transparent Logo & About --}}
+                <div class="space-y-4">
+                    <x-brand-logo size="full" />
+                    <p class="text-sm text-[#5A503E] leading-relaxed max-w-sm">
+                        {{ \App\Models\WebsiteSetting::val('company_tagline', $currentLocale) }}
+                    </p>
+                    @if(\App\Services\WhatsAppService::isPlaceholder())
+                        <p class="text-xs text-[#7A5406] bg-white border border-[#E5DEC9] rounded-[4px] px-3 py-2 max-w-sm">
+                            {{ __('site.whatsapp_placeholder_banner') }}
+                        </p>
+                    @endif
+                </div>
+
+                {{-- Column 2: Contact Details --}}
+                <div class="space-y-3 text-sm">
+                    <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.contact_us') }}</h2>
+                    <p class="text-[#5A503E] font-medium">{{ \App\Models\WebsiteSetting::val('operating_hours', $currentLocale) }}</p>
+                    <div>
+                        <span class="block text-xs text-[#7A705D]">{{ __('site.footer.whatsapp_label') }}</span>
+                        <a href="{{ $waGeneralUrl }}" target="_blank" rel="noopener noreferrer" data-wa-track="footer" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
+                            {{ $waDisplay }}
+                        </a>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-[#7A705D]">{{ __('site.footer.email_label') }}</span>
+                        <a href="mailto:{{ $contactEmail }}" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
+                            {{ $contactEmail }}
+                        </a>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-[#7A705D]">{{ __('site.contact.address_label') }}</span>
+                        <p class="text-[#5A503E]">{{ \App\Models\WebsiteSetting::val('office_address', $currentLocale) }}</p>
+                    </div>
+                    <div class="pt-1">
+                        <span class="block text-xs text-[#7A705D] mb-1">{{ __('site.footer.social_label') }}</span>
+                        @php
+                            $ig = \App\Models\WebsiteSetting::val('instagram_url', 'en');
+                            $fb = \App\Models\WebsiteSetting::val('facebook_url', 'en');
+                            $tt = \App\Models\WebsiteSetting::val('tiktok_url', 'en');
+                        @endphp
+                        @if($ig || $fb || $tt)
+                            <div class="flex flex-wrap gap-3">
+                                @if($ig)<a href="{{ $ig }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">Instagram</a>@endif
+                                @if($fb)<a href="{{ $fb }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">Facebook</a>@endif
+                                @if($tt)<a href="{{ $tt }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">TikTok</a>@endif
+                            </div>
+                        @else
+                            <p class="text-xs text-[#7A705D]">{{ __('site.footer.social_placeholder') }}</p>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- Column 3: Quick Links & Services --}}
+                <div class="grid grid-cols-2 gap-6 text-sm">
+                    <div>
+                        <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.quick_links') }}</h2>
+                        <ul class="space-y-2.5 text-[#5A503E]">
+                            <li><a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.home') }}</a></li>
+                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.packages') }}</a></li>
+                            <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.cars') }}</a></li>
+                            <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
+                            <li><a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.how_to_book') }}</a></li>
+                            <li><a href="{{ route('about', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.about') }}</a></li>
+                            <li><a href="{{ route('contact.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.contact') }}</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.our_services') }}</h2>
+                        <ul class="space-y-2.5 text-[#5A503E]">
+                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale, 'category' => 'bali_full_day']) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.0.title') }}</a></li>
+                            <li><a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.1.title') }}</a></li>
+                            <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.2.title') }}</a></li>
+                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale, 'category' => 'multi_day']) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.3.title') }}</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Gold Accent Strip --}}
+        <div class="bg-[#E0B34E] text-[#1D180F] py-2.5 px-4 text-center text-xs sm:text-sm font-medium">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.packages') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.cars') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.airport_transfer') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.how_to_book') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.gallery') }}</a>
+            </div>
+        </div>
+
+        {{-- Bottom Antique Bronze Copyright Bar --}}
+        <div class="bg-[#7A5406] text-white py-4 px-4">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                <p>&copy; {{ date('Y') }} {{ \App\Models\WebsiteSetting::val('company_name', $currentLocale, 'Arabian Star Bali') }}. {{ __('site.footer.rights') }}</p>
+                <a href="{{ route('admin.login') }}" class="text-[#F3D88A] hover:underline">{{ __('site.footer.admin_link') }}</a>
+            </div>
+        </div>
+    </footer>
+
+    {{-- Floating Official WhatsApp Button --}}
+    <a href="{{ $waGeneralUrl }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-wa-track="floating_button"
+       aria-label="{{ __('site.nav.book_whatsapp') }}"
+       class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 group">
+        <span class="hidden sm:inline-block px-3.5 py-2 rounded-[6px] bg-white text-[#2B2418] text-xs font-medium shadow-[0_2px_10px_rgba(0,0,0,0.18)] border border-[#E8DFCE]">
+            {{ __('site.need_help_chat') }}
+        </span>
+        <span class="w-13 h-13 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.28)] group-hover:bg-[#20BD5A] transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.25.59 4.45 1.71 6.39L3.1 28.8l6.58-1.73a12.74 12.74 0 006.33 1.67h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0016.01 3.2zm0 23.38h-.01a10.6 10.6 0 01-5.41-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.4a10.6 10.6 0 01-1.63-5.69c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.56 10.56 0 013.11 7.52c0 5.86-4.77 10.63-10.71 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+            </svg>
+        </span>
+    </a>
+
+    @stack('scripts')
+</body>
+</html>
