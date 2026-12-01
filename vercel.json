@@ -11,11 +11,16 @@
   },
   "routes": [
     {
-      "src": "^/index\\.php$",
-      "dest": "/api/index.php"
+      "src": "^/build/(.*)$",
+      "dest": "/build/$1"
     },
     {
-      "handle": "filesystem"
+      "src": "^/images/(.*)$",
+      "dest": "/images/$1"
+    },
+    {
+      "src": "^/(favicon\\.ico|robots\\.txt)$",
+      "dest": "/$1"
     },
     {
       "src": "/(.*)",
@@ -23,6 +28,7 @@
     }
   ],
   "env": {
+    "VERCEL_RUNTIME": "1",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",
@@ -33,6 +39,8 @@
     "VIEW_COMPILED_PATH": "/tmp/views",
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
-    "LOG_CHANNEL": "stderr"
+    "LOG_CHANNEL": "stderr",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": "/tmp/database.sqlite"
   }
 }
