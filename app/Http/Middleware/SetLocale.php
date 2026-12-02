@@ -18,7 +18,7 @@ class SetLocale
         $locale = $request->route('locale');
 
         if (! in_array($locale, ['en', 'ar'], true)) {
-            $locale = 'en';
+            $locale = 'ar';
         }
 
         App::setLocale($locale);

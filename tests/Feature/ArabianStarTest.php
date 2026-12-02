@@ -21,10 +21,10 @@ class ArabianStarTest extends TestCase
         $this->seed(ArabianStarSeeder::class);
     }
 
-    public function test_root_redirects_to_english_homepage(): void
+    public function test_root_redirects_to_arabic_homepage(): void
     {
         $response = $this->get('/');
-        $response->assertRedirect('/en');
+        $response->assertRedirect('/ar');
     }
 
     public function test_all_english_and_arabic_public_pages_render_with_proper_direction(): void

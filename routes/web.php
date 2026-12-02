@@ -13,8 +13,8 @@ use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
-// Default redirect to /en/
-Route::get('/', fn () => redirect('/en'));
+// Default redirect to /ar
+Route::get('/', fn () => redirect('/ar'));
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
 Route::get('/currency/{currency}', [PublicController::class, 'switchCurrency'])
     ->where(['currency' => 'USD|SAR|AED|IDR'])

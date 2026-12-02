@@ -30,6 +30,7 @@
   "env": {
     "VERCEL_RUNTIME": "1",
     "APP_ENV": "production",
+    "APP_LOCALE": "ar",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",

@@ -40,7 +40,7 @@
                     <input type="checkbox" name="remember" class="rounded border-[#E0B34E]/40 bg-black text-[#E0B34E]">
                     <span>Remember me</span>
                 </label>
-                <a href="{{ url('/en') }}" class="hover:text-[#F3D88A]">Back to Website</a>
+                <a href="{{ url('/ar') }}" class="hover:text-[#F3D88A]">Back to Website</a>
             </div>
 
             <button type="submit" class="w-full min-h-[44px] px-5 py-3 rounded-lg bg-[#E0B34E] text-black font-semibold text-sm hover:bg-[#F3D88A] transition-colors">

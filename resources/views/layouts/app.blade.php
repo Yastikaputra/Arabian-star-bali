@@ -22,7 +22,7 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="alternate" hreflang="en" href="{{ url($enUrl) }}">
     <link rel="alternate" hreflang="ar" href="{{ url($arUrl) }}">
-    <link rel="alternate" hreflang="x-default" href="{{ url($enUrl) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ url($arUrl) }}">
 
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDesc }}">

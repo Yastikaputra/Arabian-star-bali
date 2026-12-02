@@ -75,7 +75,7 @@
         </div>
 
         <div class="pt-5 border-t border-[#E0B34E]/20 space-y-2.5 text-sm">
-            <a href="{{ route('home', ['locale' => 'en']) }}" target="_blank" rel="noopener noreferrer"
+            <a href="{{ route('home', ['locale' => 'ar']) }}" target="_blank" rel="noopener noreferrer"
                class="w-full min-h-[42px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-[#E0B34E]/35 text-[#F3D88A] hover:bg-[#E0B34E]/10">
                 View Public Website
             </a>
