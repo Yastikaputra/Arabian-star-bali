@@ -6,7 +6,7 @@
     @endphp
 
     {{-- 1. Full-Bleed Scenic Hero Banner (with transparent header floating over top) --}}
-    <section class="relative overflow-hidden bg-[#2B2418] min-h-[520px] sm:min-h-[600px] pt-20 flex items-center justify-center">
+    <section class="relative overflow-hidden bg-[#2B2418] min-h-screen min-h-[100svh] pt-20 flex items-center justify-center">
         <div class="absolute inset-0">
             <img
                 src="{{ asset('images/hero/uluwatu-sunset.jpg') }}"
