@@ -2,13 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Models\AirportTransferZone;
 use App\Models\ContactMessage;
+use App\Models\Driver;
+use App\Models\GalleryItem;
+use App\Models\Review;
 use App\Models\TourPackage;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\WebsiteSetting;
 use Database\Seeders\ArabianStarSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ArabianStarTest extends TestCase
@@ -198,5 +204,212 @@ class ArabianStarTest extends TestCase
             ->assertRedirect();
 
         $this->assertEquals('6281234567890', WebsiteSetting::val('whatsapp_number', 'en'));
+    }
+
+    public function test_admin_full_crud_for_all_resources(): void
+    {
+        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
+
+        // 1. Tour Packages CRUD
+        $this->actingAs($admin)->get('/admin/packages')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/packages/create')->assertStatus(200);
+
+        $this->actingAs($admin)->post('/admin/packages', [
+            'category' => 'bali_full_day',
+            'title_en' => 'QA Test Ubud Retreat',
+            'title_ar' => 'جولة اختبار أوبود',
+            'duration_en' => '8 Hours',
+            'duration_ar' => '8 ساعات',
+            'duration_hours' => 8,
+            'destinations_en' => 'Ubud Palace, Tegenungan Waterfall',
+            'destinations_ar' => 'قصر أوبود، شلال تيجينونجان',
+            'description_en' => 'Private test tour itinerary.',
+            'description_ar' => 'برنامج جولة اختبارية خاصة.',
+            'price_idr' => 650000,
+            'main_image' => 'images/packages/ubud-highlights.jpg',
+            'is_active' => '1',
+            'is_popular' => '1',
+            'sort_order' => 99,
+        ])->assertRedirect(route('admin.packages.index'));
+
+        $pkg = TourPackage::where('title_en', 'QA Test Ubud Retreat')->firstOrFail();
+        $this->actingAs($admin)->get("/admin/packages/{$pkg->id}/edit")->assertStatus(200);
+
+        $this->actingAs($admin)->put("/admin/packages/{$pkg->id}", [
+            'category' => 'bali_full_day',
+            'title_en' => 'QA Test Ubud Updated',
+            'title_ar' => 'جولة اختبار محدثة',
+            'duration_en' => '10 Hours',
+            'duration_ar' => '10 ساعات',
+            'duration_hours' => 10,
+            'destinations_en' => 'Ubud Palace',
+            'destinations_ar' => 'قصر أوبود',
+            'description_en' => 'Updated test description.',
+            'description_ar' => 'وصف اختباري محدث.',
+            'price_idr' => 700000,
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.packages.index'));
+        $this->assertEquals('QA Test Ubud Updated', $pkg->fresh()->title_en);
+
+        $this->actingAs($admin)->patch("/admin/packages/{$pkg->id}/toggle-popular")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/packages/{$pkg->id}")->assertRedirect(route('admin.packages.index'));
+        $this->assertDatabaseMissing('tour_packages', ['id' => $pkg->id]);
+
+        // 2. Vehicles CRUD
+        $this->actingAs($admin)->get('/admin/vehicles')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/vehicles/create')->assertStatus(200);
+
+        $this->actingAs($admin)->post('/admin/vehicles', [
+            'name_en' => 'QA Test Fortuner',
+            'name_ar' => 'فورتشنر اختبار',
+            'category_en' => 'Executive SUV',
+            'category_ar' => 'سيارة دفع رباعي',
+            'passenger_capacity_en' => '1-5 Guests',
+            'passenger_capacity_ar' => '1-5 ركاب',
+            'luggage_capacity_en' => '4 Suitcases',
+            'luggage_capacity_ar' => '4 حقائب',
+            'transmission_en' => 'Automatic',
+            'transmission_ar' => 'أوتوماتيك',
+            'price_idr' => 1200000,
+            'price_unit_en' => '10 Hours',
+            'price_unit_ar' => '10 ساعات',
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.vehicles.index'));
+
+        $vehicle = Vehicle::where('name_en', 'QA Test Fortuner')->firstOrFail();
+        $this->actingAs($admin)->get("/admin/vehicles/{$vehicle->id}/edit")->assertStatus(200);
+        $this->actingAs($admin)->put("/admin/vehicles/{$vehicle->id}", [
+            'name_en' => 'QA Test Fortuner V2',
+            'name_ar' => 'فورتشنر محدثة',
+            'category_en' => 'Executive SUV',
+            'category_ar' => 'سيارة دفع رباعي',
+            'passenger_capacity_en' => '1-6 Guests',
+            'passenger_capacity_ar' => '1-6 ركاب',
+            'luggage_capacity_en' => '4 Suitcases',
+            'luggage_capacity_ar' => '4 حقائب',
+            'transmission_en' => 'Automatic',
+            'transmission_ar' => 'أوتوماتيك',
+            'price_idr' => 1300000,
+            'price_unit_en' => '10 Hours',
+            'price_unit_ar' => '10 ساعات',
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.vehicles.index'));
+        $this->assertEquals(1300000, $vehicle->fresh()->price_idr);
+        $this->actingAs($admin)->delete("/admin/vehicles/{$vehicle->id}")->assertRedirect(route('admin.vehicles.index'));
+        $this->assertDatabaseMissing('vehicles', ['id' => $vehicle->id]);
+
+        // 3. Drivers CRUD
+        $this->actingAs($admin)->get('/admin/drivers')->assertStatus(200);
+        $this->actingAs($admin)->post('/admin/drivers', [
+            'name' => 'QA Test Driver',
+            'role_en' => 'Tour Driver',
+            'role_ar' => 'سائق جولات',
+            'languages_en' => 'English, Indonesian',
+            'languages_ar' => 'الإنجليزية، الإندونيسية',
+            'is_active' => '1',
+        ])->assertRedirect();
+
+        $driver = Driver::where('name', 'QA Test Driver')->firstOrFail();
+        $this->actingAs($admin)->put("/admin/drivers/{$driver->id}", [
+            'name' => 'QA Test Driver Updated',
+            'role_en' => 'Lead Chauffeur',
+            'role_ar' => 'كبير السائقين',
+            'languages_en' => 'Arabic, English',
+            'languages_ar' => 'العربية، الإنجليزية',
+            'is_active' => '1',
+        ])->assertRedirect();
+        $this->assertEquals('QA Test Driver Updated', $driver->fresh()->name);
+        $this->actingAs($admin)->patch("/admin/drivers/{$driver->id}/toggle-active")->assertRedirect();
+        $this->assertFalse($driver->fresh()->is_active);
+        $this->actingAs($admin)->delete("/admin/drivers/{$driver->id}")->assertRedirect();
+        $this->assertDatabaseMissing('drivers', ['id' => $driver->id]);
+
+        // 4. Airport Zones CRUD
+        $this->actingAs($admin)->get('/admin/airport-zones')->assertStatus(200);
+        $this->actingAs($admin)->post('/admin/airport-zones', [
+            'area_en' => 'QA Zone Lovina',
+            'area_ar' => 'لوفينا اختبار',
+            'estimated_time_en' => '150 min',
+            'estimated_time_ar' => '150 دقيقة',
+            'price_idr' => 950000,
+        ])->assertRedirect();
+
+        $zone = AirportTransferZone::where('area_en', 'QA Zone Lovina')->firstOrFail();
+        $this->actingAs($admin)->put("/admin/airport-zones/{$zone->id}", [
+            'area_en' => 'QA Zone Lovina North',
+            'area_ar' => 'شمال لوفينا',
+            'estimated_time_en' => '160 min',
+            'estimated_time_ar' => '160 دقيقة',
+            'price_idr' => 990000,
+            'is_active' => '1',
+        ])->assertRedirect();
+        $this->assertEquals(990000, $zone->fresh()->price_idr);
+        $this->actingAs($admin)->patch("/admin/airport-zones/{$zone->id}/toggle-active")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/airport-zones/{$zone->id}")->assertRedirect();
+        $this->assertDatabaseMissing('airport_transfer_zones', ['id' => $zone->id]);
+
+        // 5. Gallery CRUD (including real image upload handling)
+        Storage::fake('public');
+        $this->actingAs($admin)->get('/admin/gallery')->assertStatus(200);
+        $this->actingAs($admin)->post('/admin/gallery', [
+            'category' => 'bali_destinations',
+            'title_en' => 'QA Gallery Sunset',
+            'title_ar' => 'غروب اختبار',
+            'image_file' => UploadedFile::fake()->image('qa-sunset.jpg', 400, 300),
+        ])->assertRedirect();
+
+        $gallery = GalleryItem::where('title_en', 'QA Gallery Sunset')->firstOrFail();
+        $this->assertStringStartsWith('storage/uploads/gallery/', $gallery->image);
+        $this->actingAs($admin)->put("/admin/gallery/{$gallery->id}", [
+            'category' => 'vehicles',
+            'title_en' => 'QA Gallery Updated',
+            'title_ar' => 'عنوان محدث',
+            'is_active' => '1',
+        ])->assertRedirect();
+        $this->assertEquals('QA Gallery Updated', $gallery->fresh()->title_en);
+        $this->actingAs($admin)->patch("/admin/gallery/{$gallery->id}/toggle-active")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/gallery/{$gallery->id}")->assertRedirect();
+        $this->assertDatabaseMissing('gallery_items', ['id' => $gallery->id]);
+
+        // 6. Reviews CRUD
+        $this->actingAs($admin)->get('/admin/reviews')->assertStatus(200);
+        $this->actingAs($admin)->post('/admin/reviews', [
+            'author_name' => 'QA Reviewer',
+            'origin_country_en' => 'Saudi Arabia',
+            'origin_country_ar' => 'السعودية',
+            'rating' => 5,
+            'content_en' => 'QA test review text.',
+            'content_ar' => 'نص تقييم اختباري.',
+        ])->assertRedirect();
+
+        $review = Review::where('author_name', 'QA Reviewer')->firstOrFail();
+        $this->actingAs($admin)->put("/admin/reviews/{$review->id}", [
+            'author_name' => 'QA Reviewer Updated',
+            'rating' => 4,
+            'content_en' => 'Updated review text.',
+            'content_ar' => 'نص محدث.',
+        ])->assertRedirect();
+        $this->assertEquals('QA Reviewer Updated', $review->fresh()->author_name);
+        $this->actingAs($admin)->patch("/admin/reviews/{$review->id}/toggle-active")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/reviews/{$review->id}")->assertRedirect();
+        $this->assertDatabaseMissing('reviews', ['id' => $review->id]);
+
+        // 7. Contact Messages Read/Toggle/Delete
+        $msg = ContactMessage::create([
+            'name' => 'QA Sender',
+            'email' => 'qa@example.com',
+            'subject' => 'QA Subject',
+            'message' => 'QA Body',
+            'locale' => 'ar',
+            'is_read' => false,
+        ]);
+        $this->actingAs($admin)->get('/admin/messages')->assertStatus(200)->assertSee('QA Sender');
+        $this->actingAs($admin)->patch("/admin/messages/{$msg->id}/read")->assertRedirect();
+        $this->assertTrue($msg->fresh()->is_read);
+        $this->actingAs($admin)->delete("/admin/messages/{$msg->id}")->assertRedirect();
+        $this->assertDatabaseMissing('contact_messages', ['id' => $msg->id]);
+
+        // 8. Settings Index
+        $this->actingAs($admin)->get('/admin/settings')->assertStatus(200);
     }
 }
