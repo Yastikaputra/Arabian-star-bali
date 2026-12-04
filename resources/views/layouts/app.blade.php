@@ -79,15 +79,15 @@
                     <a href="{{ route($item['route'], ['locale' => $currentLocale]) }}"
                        data-nav-link
                        data-active="{{ $active ? 'true' : 'false' }}"
-                       class="px-3.5 py-2 rounded-[4px] text-sm font-medium tracking-wide uppercase transition-colors {{ $active ? 'bg-[#E0B34E] text-[#1D180F] font-semibold' : ($isHome ? 'text-white hover:bg-[#E0B34E] hover:text-[#1D180F]' : 'text-[#2B2418] hover:bg-[#FAF6EC] hover:text-[#7A5406]') }}"
+                       class="px-3 py-1.5 text-sm tracking-wide uppercase transition-colors border-b-2 {{ $active ? ($isHome ? 'text-[#F3D88A] border-[#E0B34E] font-semibold' : 'text-[#7A5406] border-[#7A5406] font-semibold') : ($isHome ? 'text-white border-transparent hover:text-[#F3D88A]' : 'text-[#2B2418] border-transparent hover:text-[#7A5406]') }}"
                        @if($active) aria-current="page" @endif>
                         {{ $item['label'] }}
                     </a>
                 @endforeach
             </nav>
 
-            {{-- Currency Dropdown + Language Flag Dropdown + Book on WhatsApp + Mobile Menu Trigger --}}
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {{-- Clean Flat Controls: Currency, Language Flag, WhatsApp Link, Mobile Menu --}}
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
                 <div class="relative hidden sm:block" id="currency-dropdown-wrapper">
                     <button id="currency-dropdown-btn"
                             type="button"
@@ -95,9 +95,10 @@
                             aria-haspopup="true"
                             aria-controls="currency-dropdown-menu"
                             aria-label="{{ $currentLocale === 'ar' ? 'تغيير العملة' : 'Change currency' }}"
-                            class="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#FAF6EC] border border-[#E5DEC9] text-[#2B2418] text-xs font-semibold hover:border-[#7A5406] transition-colors">
+                            data-header-tone
+                            class="min-h-[40px] inline-flex items-center gap-1 px-1 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors {{ $isHome ? 'text-white hover:text-[#F3D88A]' : 'text-[#2B2418] hover:text-[#7A5406]' }}">
                         <span>{{ $activeCurrency ?? 'USD' }}</span>
-                        <svg class="w-3.5 h-3.5 text-[#7A5406] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <svg data-header-chevron class="w-3.5 h-3.5 shrink-0 transition-colors {{ $isHome ? 'text-white/80' : 'text-[#7A5406]' }}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
                         </svg>
                     </button>
@@ -131,9 +132,10 @@
                             aria-haspopup="true"
                             aria-controls="lang-dropdown-menu"
                             aria-label="{{ $currentLocale === 'ar' ? 'تغيير اللغة' : 'Change language' }}"
-                            class="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[4px] bg-[#FAF6EC] border border-[#E5DEC9] text-[#2B2418] text-xs font-semibold hover:border-[#7A5406] transition-colors">
+                            data-header-tone
+                            class="min-h-[40px] inline-flex items-center gap-1.5 px-1 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors {{ $isHome ? 'text-white hover:text-[#F3D88A]' : 'text-[#2B2418] hover:text-[#7A5406]' }}">
                         @if($currentLocale === 'ar')
-                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
+                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true">
                                 <rect width="24" height="5.33" y="0" fill="#00732F"/>
                                 <rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/>
                                 <rect width="24" height="5.33" y="10.67" fill="#000000"/>
@@ -141,7 +143,7 @@
                             </svg>
                             <span>AR</span>
                         @else
-                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 60 36" aria-hidden="true">
+                            <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 60 36" aria-hidden="true">
                                 <clipPath id="uk-clip-btn"><rect width="60" height="36"/></clipPath>
                                 <g clip-path="url(#uk-clip-btn)">
                                     <rect width="60" height="36" fill="#012169"/>
@@ -153,7 +155,7 @@
                             </svg>
                             <span>EN</span>
                         @endif
-                        <svg class="w-3.5 h-3.5 text-[#7A5406] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <svg data-header-chevron class="w-3.5 h-3.5 shrink-0 transition-colors {{ $isHome ? 'text-white/80' : 'text-[#7A5406]' }}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
                         </svg>
                     </button>
@@ -198,12 +200,18 @@
                     </div>
                 </div>
 
-                <a href="{{ $waGeneralUrl }}"
+                <span data-header-divider class="hidden sm:inline-block h-4 w-px transition-colors {{ $isHome ? 'bg-white/25' : 'bg-[#E2D8C3]' }}" aria-hidden="true"></span>
+
+                <a id="header-wa-link"
+                   href="{{ $waGeneralUrl }}"
                    target="_blank"
                    rel="noopener noreferrer"
                    data-wa-track="navbar"
-                   class="hidden sm:inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-[4px] bg-[#E0B34E] text-[#1D180F] text-sm font-semibold hover:bg-[#F3D88A] transition-colors">
-                    {{ __('site.nav.book_whatsapp') }}
+                   class="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-1 py-1.5 text-sm font-semibold transition-colors border-b border-transparent hover:border-[#E0B34E] {{ $isHome ? 'text-[#F3D88A] hover:text-white' : 'text-[#7A5406] hover:text-[#2B2418]' }}">
+                    <svg class="w-4 h-4 shrink-0 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.031 2C6.506 2 2 6.477 2 12c0 1.773.465 3.504 1.349 5.025L2.04 21.86l4.96-1.298A9.978 9.978 0 0012.031 22C17.556 22 22 17.523 22 12S17.556 2 12.031 2zm5.826 14.212c-.244.688-1.425 1.318-1.976 1.396-.503.073-1.158.104-1.87-.124-.432-.137-.987-.32-1.703-.629-2.996-1.292-4.953-4.307-5.103-4.507-.15-.2-1.219-1.622-1.219-3.095 0-1.472.77-2.196 1.044-2.495.274-.299.597-.374.796-.374.199 0 .398.002.573.01.184.009.43-.07.672.512.244.588.834 2.033.908 2.182.075.15.125.324.025.524-.1.2-.15.324-.299.499-.149.175-.314.391-.448.524-.15.15-.306.312-.131.612.174.3.776 1.28 1.666 2.074 1.145 1.021 2.11 1.337 2.409 1.487.299.15.473.125.647-.075.174-.2.747-.873.946-1.172.199-.3.398-.25.672-.15.274.1 1.742.822 2.041.972.299.15.498.225.572.349.075.125.075.724-.169 1.412z"/>
+                    </svg>
+                    <span>{{ __('site.nav.book_whatsapp') }}</span>
                 </a>
 
                 <button id="mobile-menu-toggle"
@@ -211,8 +219,8 @@
                         aria-expanded="false"
                         aria-controls="mobile-nav-drawer"
                         aria-label="{{ __('site.nav.menu') }}"
-                        class="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-2.5 sm:px-3 py-2 rounded-[4px] border text-xs sm:text-sm font-medium shrink-0 transition-colors {{ $isHome ? 'bg-black/35 text-white border-white/35' : 'bg-[#FAF6EC] text-[#2B2418] border-[#DFD5C0]' }}">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        class="lg:hidden inline-flex items-center gap-1.5 min-h-[40px] px-1 py-1.5 text-sm font-medium shrink-0 transition-colors {{ $isHome ? 'text-white hover:text-[#F3D88A]' : 'text-[#2B2418] hover:text-[#7A5406]' }}">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
                     <span>{{ __('site.nav.menu') }}</span>

@@ -22,6 +22,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const navLinks = siteHeader.querySelectorAll('[data-nav-link]');
         const brandTitle = siteHeader.querySelector('[data-brand-title]');
         const brandSub = siteHeader.querySelector('[data-brand-sub]');
+        const headerTones = siteHeader.querySelectorAll('[data-header-tone]');
+        const headerChevrons = siteHeader.querySelectorAll('[data-header-chevron]');
+        const headerDivider = siteHeader.querySelector('[data-header-divider]');
+        const headerWaLink = document.getElementById('header-wa-link');
         const menuToggle = document.getElementById('mobile-menu-toggle');
 
         const syncHeader = () => {
@@ -30,10 +34,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 siteHeader.classList.remove('bg-transparent', 'text-white');
                 siteHeader.classList.add('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'border-b', 'border-[#E8DFCE]', 'text-[#2B2418]');
                 navLinks.forEach((link) => {
-                    if (link.dataset.active === 'true') return;
-                    link.classList.remove('text-white');
-                    link.classList.add('text-[#2B2418]');
+                    if (link.dataset.active === 'true') {
+                        link.classList.remove('text-[#F3D88A]', 'border-[#E0B34E]');
+                        link.classList.add('text-[#7A5406]', 'border-[#7A5406]');
+                        return;
+                    }
+                    link.classList.remove('text-white', 'hover:text-[#F3D88A]');
+                    link.classList.add('text-[#2B2418]', 'hover:text-[#7A5406]');
                 });
+                headerTones.forEach((el) => {
+                    el.classList.remove('text-white', 'hover:text-[#F3D88A]');
+                    el.classList.add('text-[#2B2418]', 'hover:text-[#7A5406]');
+                });
+                headerChevrons.forEach((el) => {
+                    el.classList.remove('text-white/80');
+                    el.classList.add('text-[#7A5406]');
+                });
+                if (headerDivider) {
+                    headerDivider.classList.remove('bg-white/25');
+                    headerDivider.classList.add('bg-[#E2D8C3]');
+                }
+                if (headerWaLink) {
+                    headerWaLink.classList.remove('text-[#F3D88A]', 'hover:text-white');
+                    headerWaLink.classList.add('text-[#7A5406]', 'hover:text-[#2B2418]');
+                }
                 if (brandTitle) {
                     brandTitle.classList.remove('text-[#F3D88A]');
                     brandTitle.classList.add('text-[#7A5406]');
@@ -43,17 +67,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     brandSub.classList.add('text-[#8A6008]');
                 }
                 if (menuToggle) {
-                    menuToggle.classList.remove('bg-black/35', 'text-white', 'border-white/35');
-                    menuToggle.classList.add('bg-[#FAF6EC]', 'text-[#2B2418]', 'border-[#DFD5C0]');
+                    menuToggle.classList.remove('text-white', 'hover:text-[#F3D88A]');
+                    menuToggle.classList.add('text-[#2B2418]', 'hover:text-[#7A5406]');
                 }
             } else {
                 siteHeader.classList.add('bg-transparent', 'text-white');
                 siteHeader.classList.remove('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'border-b', 'border-[#E8DFCE]', 'text-[#2B2418]');
                 navLinks.forEach((link) => {
-                    if (link.dataset.active === 'true') return;
-                    link.classList.add('text-white');
-                    link.classList.remove('text-[#2B2418]');
+                    if (link.dataset.active === 'true') {
+                        link.classList.add('text-[#F3D88A]', 'border-[#E0B34E]');
+                        link.classList.remove('text-[#7A5406]', 'border-[#7A5406]');
+                        return;
+                    }
+                    link.classList.add('text-white', 'hover:text-[#F3D88A]');
+                    link.classList.remove('text-[#2B2418]', 'hover:text-[#7A5406]');
                 });
+                headerTones.forEach((el) => {
+                    el.classList.add('text-white', 'hover:text-[#F3D88A]');
+                    el.classList.remove('text-[#2B2418]', 'hover:text-[#7A5406]');
+                });
+                headerChevrons.forEach((el) => {
+                    el.classList.add('text-white/80');
+                    el.classList.remove('text-[#7A5406]');
+                });
+                if (headerDivider) {
+                    headerDivider.classList.add('bg-white/25');
+                    headerDivider.classList.remove('bg-[#E2D8C3]');
+                }
+                if (headerWaLink) {
+                    headerWaLink.classList.add('text-[#F3D88A]', 'hover:text-white');
+                    headerWaLink.classList.remove('text-[#7A5406]', 'hover:text-[#2B2418]');
+                }
                 if (brandTitle) {
                     brandTitle.classList.add('text-[#F3D88A]');
                     brandTitle.classList.remove('text-[#7A5406]');
@@ -63,8 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     brandSub.classList.remove('text-[#8A6008]');
                 }
                 if (menuToggle) {
-                    menuToggle.classList.add('bg-black/35', 'text-white', 'border-white/35');
-                    menuToggle.classList.remove('bg-[#FAF6EC]', 'text-[#2B2418]', 'border-[#DFD5C0]');
+                    menuToggle.classList.add('text-white', 'hover:text-[#F3D88A]');
+                    menuToggle.classList.remove('text-[#2B2418]', 'hover:text-[#7A5406]');
                 }
             }
         };
