@@ -396,12 +396,6 @@
                             @endif
                         @endforeach
                     </div>
-
-                    @if(\App\Services\WhatsAppService::isPlaceholder())
-                        <p class="text-xs text-[#7A5406] bg-white border border-[#E5DEC9] rounded-[4px] px-3 py-2 max-w-sm">
-                            {{ __('site.whatsapp_placeholder_banner') }}
-                        </p>
-                    @endif
                 </div>
 
                 {{-- Column 2: Quick Links --}}

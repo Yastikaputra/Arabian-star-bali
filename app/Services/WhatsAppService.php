@@ -16,7 +16,8 @@ class WhatsAppService
 
     public static function isPlaceholder(): bool
     {
-        return (string) WebsiteSetting::val('whatsapp_is_placeholder', 'en', '0') === '1';
+        return self::cleanNumber() === '6280000000000'
+            && (string) WebsiteSetting::val('whatsapp_is_placeholder', 'en', '0') === '1';
     }
 
     public static function displayNumber(?string $locale = null): string

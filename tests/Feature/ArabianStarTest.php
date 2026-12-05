@@ -425,7 +425,8 @@ class ArabianStarTest extends TestCase
             ->assertSee('08:00 - 16:00')
             ->assertSee('Facebook')
             ->assertSee('YouTube')
-            ->assertSee('TikTok');
+            ->assertSee('TikTok')
+            ->assertDontSee('WhatsApp booking preview mode');
 
         $this->actingAs($admin)->put('/admin/settings', [
             'settings' => [
