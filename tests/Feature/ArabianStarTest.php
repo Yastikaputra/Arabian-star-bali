@@ -411,7 +411,35 @@ class ArabianStarTest extends TestCase
         $this->actingAs($admin)->delete("/admin/messages/{$msg->id}")->assertRedirect();
         $this->assertDatabaseMissing('contact_messages', ['id' => $msg->id]);
 
-        // 8. Settings Index
-        $this->actingAs($admin)->get('/admin/settings')->assertStatus(200);
+        // 8. Settings Index + Footer Working Hours, NIB & Social Links
+        $this->actingAs($admin)->get('/admin/settings')
+            ->assertStatus(200)
+            ->assertSee('hours_monday')
+            ->assertSee('x_url')
+            ->assertSee('youtube_url')
+            ->assertSee('business_nib');
+
+        $this->get('/en')
+            ->assertSee('2506260017445')
+            ->assertSee('Jl. Kubu Anyar, Gg. Widuri No. 9b, Kuta, Bali, Indonesia')
+            ->assertSee('08:00 - 16:00')
+            ->assertSee('Facebook')
+            ->assertSee('YouTube')
+            ->assertSee('TikTok');
+
+        $this->actingAs($admin)->put('/admin/settings', [
+            'settings' => [
+                'hours_monday' => ['en' => '09:00 - 17:00'],
+                'x_url' => ['en' => 'https://x.com/arabianstarbali'],
+                'youtube_url' => ['en' => 'https://youtube.com/@arabianstarbali'],
+                'business_nib' => ['en' => '2506260017445'],
+            ],
+            'whatsapp_is_placeholder' => '0',
+        ])->assertRedirect();
+
+        $this->get('/ar')
+            ->assertSee('09:00 - 17:00')
+            ->assertSee('https://x.com/arabianstarbali', false)
+            ->assertSee('https://youtube.com/@arabianstarbali', false);
     }
 }

@@ -308,16 +308,95 @@
         </div>
     </section>
 
-    {{-- Warm Champagne Ivory 3-Column Footer (Zero heavy black) --}}
+    {{-- Warm Champagne Ivory 4-Column Footer --}}
     <footer class="bg-[#F6F0E4] text-[#2B2418] border-t border-[#E8DFCE]">
+        @php
+            $companyName = \App\Models\WebsiteSetting::val('company_name', $currentLocale, 'Arabian Star Bali');
+            $businessNib = \App\Models\WebsiteSetting::val('business_nib', $currentLocale, '2506260017445');
+            $officeAddress = \App\Models\WebsiteSetting::val('office_address', $currentLocale);
+            $socialChannels = [
+                [
+                    'label' => 'Facebook',
+                    'url' => \App\Models\WebsiteSetting::val('facebook_url', 'en'),
+                    'svg' => '<path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>',
+                ],
+                [
+                    'label' => 'Instagram',
+                    'url' => \App\Models\WebsiteSetting::val('instagram_url', 'en'),
+                    'svg' => '<path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 3h9A4.5 4.5 0 0121 7.5v9a4.5 4.5 0 01-4.5 4.5h-9A4.5 4.5 0 013 16.5v-9A4.5 4.5 0 017.5 3z"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1"/>',
+                ],
+                [
+                    'label' => 'X',
+                    'url' => \App\Models\WebsiteSetting::val('x_url', 'en'),
+                    'svg' => '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>',
+                ],
+                [
+                    'label' => 'YouTube',
+                    'url' => \App\Models\WebsiteSetting::val('youtube_url', 'en'),
+                    'svg' => '<path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.44a2.75 2.75 0 00-1.94 1.95A28.7 28.7 0 002 12a28.7 28.7 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.44 7.64.44 7.64.44s5.93 0 7.64-.44a2.75 2.75 0 001.94-1.95A28.7 28.7 0 0022 12a28.7 28.7 0 00-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>',
+                ],
+                [
+                    'label' => 'TikTok',
+                    'url' => \App\Models\WebsiteSetting::val('tiktok_url', 'en'),
+                    'svg' => '<path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/>',
+                ],
+                [
+                    'label' => 'Email',
+                    'url' => $contactEmail ? 'mailto:' . $contactEmail : '',
+                    'svg' => '<path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0120 18H4a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 014 6zm0 .5l8 5.5 8-5.5"/>',
+                ],
+            ];
+            $workingDays = [
+                'hours_monday' => __('site.footer.days.monday'),
+                'hours_tuesday' => __('site.footer.days.tuesday'),
+                'hours_wednesday' => __('site.footer.days.wednesday'),
+                'hours_thursday' => __('site.footer.days.thursday'),
+                'hours_friday' => __('site.footer.days.friday'),
+                'hours_saturday' => __('site.footer.days.saturday'),
+                'hours_sunday' => __('site.footer.days.sunday'),
+            ];
+        @endphp
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                {{-- Column 1: Official Transparent Logo & About --}}
-                <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-9">
+                {{-- Column 1: Company Name, NIB, Address & Social Icons --}}
+                <div class="space-y-3">
                     <x-brand-logo size="full" />
-                    <p class="text-sm text-[#5A503E] leading-relaxed max-w-sm">
-                        {{ \App\Models\WebsiteSetting::val('company_tagline', $currentLocale) }}
-                    </p>
+                    <div class="pt-1 space-y-1 text-sm">
+                        <p class="font-semibold text-[#2B2418]">{{ $companyName }}</p>
+                        @if($businessNib)
+                            <p class="text-[#5A503E]">{{ __('site.footer.nib_label') }} : {{ $businessNib }}</p>
+                        @endif
+                    </div>
+                    @if($officeAddress)
+                        <p class="text-sm text-[#5A503E] leading-relaxed">{{ $officeAddress }}</p>
+                    @endif
+
+                    <div class="pt-2 flex flex-wrap items-center gap-2" aria-label="{{ __('site.footer.social_label') }}">
+                        @foreach($socialChannels as $social)
+                            @if(!empty($social['url']))
+                                <a href="{{ $social['url'] }}"
+                                   @if(!str_starts_with($social['url'], 'mailto:')) target="_blank" rel="noopener noreferrer" @endif
+                                   aria-label="{{ $social['label'] }}"
+                                   title="{{ $social['label'] }}"
+                                   class="w-9 h-9 rounded-full bg-white border border-[#E5DEC9] text-[#2B2418] hover:border-[#7A5406] hover:text-[#7A5406] inline-flex items-center justify-center transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        {!! $social['svg'] !!}
+                                    </svg>
+                                </a>
+                            @else
+                                <span role="img"
+                                      aria-label="{{ $social['label'] }}"
+                                      title="{{ $social['label'] }}"
+                                      class="w-9 h-9 rounded-full bg-white/85 border border-[#E5DEC9] text-[#5A503E] inline-flex items-center justify-center">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        {!! $social['svg'] !!}
+                                    </svg>
+                                </span>
+                            @endif
+                        @endforeach
+                    </div>
+
                     @if(\App\Services\WhatsAppService::isPlaceholder())
                         <p class="text-xs text-[#7A5406] bg-white border border-[#E5DEC9] rounded-[4px] px-3 py-2 max-w-sm">
                             {{ __('site.whatsapp_placeholder_banner') }}
@@ -325,59 +404,22 @@
                     @endif
                 </div>
 
-                {{-- Column 2: Contact Details --}}
-                <div class="space-y-3 text-sm">
-                    <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.contact_us') }}</h2>
-                    <p class="text-[#5A503E] font-medium">{{ \App\Models\WebsiteSetting::val('operating_hours', $currentLocale) }}</p>
-                    <div>
-                        <span class="block text-xs text-[#7A705D]">{{ __('site.footer.whatsapp_label') }}</span>
-                        <a href="{{ $waGeneralUrl }}" target="_blank" rel="noopener noreferrer" data-wa-track="footer" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
-                            {{ $waDisplay }}
-                        </a>
-                    </div>
-                    <div>
-                        <span class="block text-xs text-[#7A705D]">{{ __('site.footer.email_label') }}</span>
-                        <a href="mailto:{{ $contactEmail }}" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
-                            {{ $contactEmail }}
-                        </a>
-                    </div>
-                    <div>
-                        <span class="block text-xs text-[#7A705D]">{{ __('site.contact.address_label') }}</span>
-                        <p class="text-[#5A503E]">{{ \App\Models\WebsiteSetting::val('office_address', $currentLocale) }}</p>
-                    </div>
-                    <div class="pt-1">
-                        <span class="block text-xs text-[#7A705D] mb-1">{{ __('site.footer.social_label') }}</span>
-                        @php
-                            $ig = \App\Models\WebsiteSetting::val('instagram_url', 'en');
-                            $fb = \App\Models\WebsiteSetting::val('facebook_url', 'en');
-                            $tt = \App\Models\WebsiteSetting::val('tiktok_url', 'en');
-                        @endphp
-                        @if($ig || $fb || $tt)
-                            <div class="flex flex-wrap gap-3">
-                                @if($ig)<a href="{{ $ig }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">Instagram</a>@endif
-                                @if($fb)<a href="{{ $fb }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">Facebook</a>@endif
-                                @if($tt)<a href="{{ $tt }}" target="_blank" rel="noopener noreferrer" class="text-[#7A5406] hover:underline">TikTok</a>@endif
-                            </div>
-                        @else
-                            <p class="text-xs text-[#7A705D]">{{ __('site.footer.social_placeholder') }}</p>
-                        @endif
-                    </div>
+                {{-- Column 2: Quick Links --}}
+                <div class="text-sm">
+                    <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.quick_links') }}</h2>
+                    <ul class="space-y-2.5 text-[#5A503E]">
+                        <li><a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.home') }}</a></li>
+                        <li><a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.packages') }}</a></li>
+                        <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.cars') }}</a></li>
+                        <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
+                        <li><a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.how_to_book') }}</a></li>
+                        <li><a href="{{ route('about', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.about') }}</a></li>
+                        <li><a href="{{ route('contact.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.contact') }}</a></li>
+                    </ul>
                 </div>
 
-                {{-- Column 3: Quick Links & Services --}}
-                <div class="grid grid-cols-2 gap-6 text-sm">
-                    <div>
-                        <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.quick_links') }}</h2>
-                        <ul class="space-y-2.5 text-[#5A503E]">
-                            <li><a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.home') }}</a></li>
-                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.packages') }}</a></li>
-                            <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.cars') }}</a></li>
-                            <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
-                            <li><a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.how_to_book') }}</a></li>
-                            <li><a href="{{ route('about', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.about') }}</a></li>
-                            <li><a href="{{ route('contact.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.contact') }}</a></li>
-                        </ul>
-                    </div>
+                {{-- Column 3: Services & Direct Contact --}}
+                <div class="text-sm space-y-5">
                     <div>
                         <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.our_services') }}</h2>
                         <ul class="space-y-2.5 text-[#5A503E]">
@@ -387,6 +429,33 @@
                             <li><a href="{{ route('packages.index', ['locale' => $currentLocale, 'category' => 'multi_day']) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.3.title') }}</a></li>
                         </ul>
                     </div>
+                    <div class="pt-2 border-t border-[#E8DFCE] space-y-2">
+                        <div>
+                            <span class="block text-xs text-[#7A705D]">{{ __('site.footer.whatsapp_label') }}</span>
+                            <a href="{{ $waGeneralUrl }}" target="_blank" rel="noopener noreferrer" data-wa-track="footer" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
+                                {{ $waDisplay }}
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-[#7A705D]">{{ __('site.footer.email_label') }}</span>
+                            <a href="mailto:{{ $contactEmail }}" class="text-[#2B2418] font-medium hover:text-[#7A5406] transition-colors break-all" dir="ltr">
+                                {{ $contactEmail }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Column 4: Working Hours Schedule (Editable in Admin Settings) --}}
+                <div class="text-sm">
+                    <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.working_hours') }}</h2>
+                    <dl class="space-y-2">
+                        @foreach($workingDays as $hourKey => $dayLabel)
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-[#7A5406] font-medium">{{ $dayLabel }}</dt>
+                                <dd class="text-[#2B2418] font-medium" dir="ltr">{{ \App\Models\WebsiteSetting::val($hourKey, $currentLocale, '08:00 - 16:00') }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
                 </div>
             </div>
         </div>

@@ -76,6 +76,29 @@
             </div>
         </section>
 
+        {{-- Footer Daily Working Hours --}}
+        <section class="space-y-4">
+            <h2 class="font-heading text-xl text-[#F3D88A] border-b border-[#E0B34E]/20 pb-2">Footer Working Hours (Per Day)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                @foreach([
+                    'hours_monday' => 'Monday',
+                    'hours_tuesday' => 'Tuesday',
+                    'hours_wednesday' => 'Wednesday',
+                    'hours_thursday' => 'Thursday',
+                    'hours_friday' => 'Friday',
+                    'hours_saturday' => 'Saturday',
+                    'hours_sunday' => 'Sunday',
+                ] as $hourKey => $dayLabel)
+                    <div>
+                        <label for="{{ $hourKey }}" class="block text-xs text-[#A79F8B] mb-1.5">{{ $dayLabel }}</label>
+                        <input id="{{ $hourKey }}" type="text" name="settings[{{ $hourKey }}][en]" value="{{ $settings[$hourKey]->value_en ?? '08:00 - 16:00' }}"
+                               placeholder="08:00 - 16:00"
+                               class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
         {{-- Brand, Social & Analytics --}}
         <section class="space-y-4">
             <h2 class="font-heading text-xl text-[#F3D88A] border-b border-[#E0B34E]/20 pb-2">Branding, Social Links &amp; Analytics</h2>
@@ -90,6 +113,11 @@
                     <input id="cname-ar" type="text" name="settings[company_name][ar]" dir="rtl" value="{{ $settings['company_name']->value_ar ?? '' }}"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
+                <div class="md:col-span-2">
+                    <label for="business-nib" class="block text-xs text-[#A79F8B] mb-1.5">Business Registration / NIB Number</label>
+                    <input id="business-nib" type="text" name="settings[business_nib][en]" value="{{ $settings['business_nib']->value_en ?? '2506260017445' }}"
+                           class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                </div>
                 <div>
                     <label for="tag-en" class="block text-xs text-[#A79F8B] mb-1.5">Footer Description (EN)</label>
                     <textarea id="tag-en" name="settings[company_tagline][en]" rows="2" class="w-full px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">{{ $settings['company_tagline']->value_en ?? '' }}</textarea>
@@ -100,13 +128,23 @@
                 </div>
 
                 <div>
+                    <label for="fb-url" class="block text-xs text-[#A79F8B] mb-1.5">Facebook URL</label>
+                    <input id="fb-url" type="url" name="settings[facebook_url][en]" value="{{ $settings['facebook_url']->value_en ?? '' }}"
+                           class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                </div>
+                <div>
                     <label for="ig-url" class="block text-xs text-[#A79F8B] mb-1.5">Instagram URL</label>
                     <input id="ig-url" type="url" name="settings[instagram_url][en]" value="{{ $settings['instagram_url']->value_en ?? '' }}"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
                 <div>
-                    <label for="fb-url" class="block text-xs text-[#A79F8B] mb-1.5">Facebook URL</label>
-                    <input id="fb-url" type="url" name="settings[facebook_url][en]" value="{{ $settings['facebook_url']->value_en ?? '' }}"
+                    <label for="x-url" class="block text-xs text-[#A79F8B] mb-1.5">X (Twitter) URL</label>
+                    <input id="x-url" type="url" name="settings[x_url][en]" value="{{ $settings['x_url']->value_en ?? '' }}"
+                           class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                </div>
+                <div>
+                    <label for="yt-url" class="block text-xs text-[#A79F8B] mb-1.5">YouTube URL</label>
+                    <input id="yt-url" type="url" name="settings[youtube_url][en]" value="{{ $settings['youtube_url']->value_en ?? '' }}"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
                 <div>

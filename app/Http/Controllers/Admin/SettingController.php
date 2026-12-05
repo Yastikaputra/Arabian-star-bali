@@ -25,14 +25,24 @@ class SettingController extends Controller
         $keys = [
             'company_name',
             'company_tagline',
+            'business_nib',
             'whatsapp_number',
             'whatsapp_display',
             'contact_email',
             'office_address',
             'operating_hours',
+            'hours_monday',
+            'hours_tuesday',
+            'hours_wednesday',
+            'hours_thursday',
+            'hours_friday',
+            'hours_saturday',
+            'hours_sunday',
             'google_maps_embed_url',
             'instagram_url',
             'facebook_url',
+            'x_url',
+            'youtube_url',
             'tiktok_url',
             'google_analytics_id',
             'seo_title',
@@ -53,10 +63,10 @@ class SettingController extends Controller
                 $valEn = $validated['settings'][$key]['en'] ?? '';
                 $valAr = $validated['settings'][$key]['ar'] ?? $valEn;
 
-                WebsiteSetting::query()->where('key', $key)->update([
-                    'value_en' => $valEn,
-                    'value_ar' => $valAr,
-                ]);
+                WebsiteSetting::query()->updateOrCreate(
+                    ['key' => $key],
+                    ['value_en' => $valEn, 'value_ar' => $valAr]
+                );
             }
         }
 
