@@ -84,7 +84,9 @@ class ArabianStarTest extends TestCase
         $response = $this->get('/en/packages/ubud-highlights-day-tour');
         $response->assertStatus(200);
         $response->assertSee('Ubud Highlights Day Tour');
-        $response->assertSee('https://wa.me/6280000000000?text=', false);
+        $response->assertSee('https://wa.me/6281238836262?text=', false);
+        $response->assertSee('Arabianstarbali@gmail.com');
+        $response->assertSee('+6281238836262');
         $response->assertSee('Tegallalang Rice Terrace');
     }
 

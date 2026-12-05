@@ -8,15 +8,15 @@ class WhatsAppService
 {
     public static function cleanNumber(): string
     {
-        $raw = (string) WebsiteSetting::val('whatsapp_number', 'en', '6280000000000');
+        $raw = (string) WebsiteSetting::val('whatsapp_number', 'en', '6281238836262');
         $digits = preg_replace('/[^0-9]/', '', $raw);
 
-        return $digits !== '' ? $digits : '6280000000000';
+        return $digits !== '' ? $digits : '6281238836262';
     }
 
     public static function isPlaceholder(): bool
     {
-        return (string) WebsiteSetting::val('whatsapp_is_placeholder', 'en', '1') === '1';
+        return (string) WebsiteSetting::val('whatsapp_is_placeholder', 'en', '0') === '1';
     }
 
     public static function displayNumber(?string $locale = null): string

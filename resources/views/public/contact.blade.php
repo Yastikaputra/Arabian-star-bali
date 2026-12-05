@@ -18,9 +18,11 @@
     </section>
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 bg-white">
-        <div class="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[4px] px-5 py-3.5 mb-10 text-xs sm:text-sm text-[#444444] text-center">
-            {{ __('site.contact.placeholder_notice') }}
-        </div>
+        @if(\App\Services\WhatsAppService::isPlaceholder())
+            <div class="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[4px] px-5 py-3.5 mb-10 text-xs sm:text-sm text-[#444444] text-center">
+                {{ __('site.contact.placeholder_notice') }}
+            </div>
+        @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {{-- Contact Info & Google Maps --}}
