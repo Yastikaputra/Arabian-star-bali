@@ -136,10 +136,9 @@
                             class="min-h-[40px] inline-flex items-center gap-1.5 px-1 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors {{ $isHome ? 'text-white hover:text-[#F3D88A]' : 'text-[#2B2418] hover:text-[#7A5406]' }}">
                         @if($currentLocale === 'ar')
                             <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true">
-                                <rect width="24" height="5.33" y="0" fill="#00732F"/>
-                                <rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/>
-                                <rect width="24" height="5.33" y="10.67" fill="#000000"/>
-                                <rect width="6.5" height="16" x="0" y="0" fill="#FF0000"/>
+                                <rect width="24" height="16" fill="#006C35"/>
+                                <path d="M5.5 7.5h13M6.6 4.9v2.6M8.5 4.4v3.1M10.5 5.1v2.4M12.4 4.6v2.9M14.3 5.3v2.2M16.1 4.6v2.9M17.8 5.1v2.4" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="round"/>
+                                <path d="M5.4 11.4l1.5-.6h9.7v1.2H6.9l-1.5-.6zM16.5 10.1h1v2.6h-1zM17.5 11h1.3v.8h-1.3z" fill="#FFFFFF"/>
                             </svg>
                             <span>AR</span>
                         @else
@@ -186,10 +185,9 @@
                            class="min-h-[40px] px-3 py-2 flex items-center justify-between gap-2 text-xs font-medium hover:bg-[#FAF6EC] {{ $currentLocale === 'ar' ? 'bg-[#FAF6EC] text-[#7A5406] font-semibold' : '' }}">
                             <span class="inline-flex items-center gap-2">
                                 <svg class="w-5 h-3.5 rounded-[2px] shrink-0 border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
-                                    <rect width="24" height="5.33" y="0" fill="#00732F"/>
-                                    <rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/>
-                                    <rect width="24" height="5.33" y="10.67" fill="#000000"/>
-                                    <rect width="6.5" height="16" x="0" y="0" fill="#FF0000"/>
+                                    <rect width="24" height="16" fill="#006C35"/>
+                                    <path d="M5.5 7.5h13M6.6 4.9v2.6M8.5 4.4v3.1M10.5 5.1v2.4M12.4 4.6v2.9M14.3 5.3v2.2M16.1 4.6v2.9M17.8 5.1v2.4" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="round"/>
+                                    <path d="M5.4 11.4l1.5-.6h9.7v1.2H6.9l-1.5-.6zM16.5 10.1h1v2.6h-1zM17.5 11h1.3v.8h-1.3z" fill="#FFFFFF"/>
                                 </svg>
                                 <span>العربية</span>
                             </span>
