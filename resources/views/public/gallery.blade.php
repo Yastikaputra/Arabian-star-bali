@@ -30,34 +30,34 @@
                 <p class="text-sm text-[#555555]">{{ __('site.gallery.empty_body') }}</p>
             </div>
         @else
-            <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($items as $item)
                     @php
                         $title = $item->localized('title', $currentLocale);
                         $caption = $item->localized('caption', $currentLocale);
                     @endphp
-                    <figure data-reveal class="break-inside-avoid bg-white border border-[#E2E2E2] rounded-[6px] overflow-hidden hover:shadow-md transition-shadow">
+                    <figure data-reveal class="h-full bg-white border border-[#E2E2E2] rounded-[6px] overflow-hidden hover:shadow-md transition-shadow">
                         <button type="button"
                                 data-lightbox-trigger
                                 data-src="{{ $item->imageUrl() }}"
                                 data-title="{{ $title }}"
                                 data-caption="{{ $caption }}"
-                                class="block w-full text-start group">
-                            <div class="overflow-hidden bg-neutral-100">
+                                class="flex flex-col w-full h-full text-start group">
+                            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 shrink-0">
                                 <img src="{{ $item->imageUrl() }}"
                                      alt="{{ $title }}"
                                      width="1000"
-                                     height="747"
+                                     height="750"
                                      loading="lazy"
-                                     class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105">
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             </div>
-                            <figcaption class="p-4">
+                            <figcaption class="p-5 flex-1 flex flex-col">
                                 <span class="block text-[11px] uppercase tracking-[0.12em] font-semibold text-[#8A6008] mb-1">
                                     {{ $item->categoryLabel($currentLocale) }}
                                 </span>
                                 <span class="block font-heading text-lg text-[#111111]">{{ $title }}</span>
                                 @if($caption)
-                                    <span class="block text-xs text-[#555555] mt-1 leading-relaxed">{{ $caption }}</span>
+                                    <span class="block text-xs text-[#555555] mt-1.5 leading-relaxed line-clamp-2">{{ $caption }}</span>
                                 @endif
                             </figcaption>
                         </button>
