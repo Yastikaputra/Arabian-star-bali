@@ -298,7 +298,9 @@
     <footer class="bg-[#F6F0E4] text-[#2B2418] border-t border-[#E8DFCE]">
         @php
             $companyName = \App\Models\WebsiteSetting::val('company_name', $currentLocale, 'Arabian Star Bali');
+            $legalEntity = \App\Models\WebsiteSetting::val('legal_entity_name', $currentLocale, 'PT. Arizen Wisata Nusantara');
             $businessNib = \App\Models\WebsiteSetting::val('business_nib', $currentLocale, '2506260017445');
+            $legalAhu = \App\Models\WebsiteSetting::val('legal_ahu_number', $currentLocale, 'AHU-A000918.AH.01.31.Tahun 2026');
             $officeAddress = \App\Models\WebsiteSetting::val('office_address', $currentLocale);
             $socialChannels = [
                 [
@@ -350,8 +352,14 @@
                     <x-brand-logo size="full" />
                     <div class="pt-1 space-y-1 text-sm">
                         <p class="font-semibold text-[#2B2418]">{{ $companyName }}</p>
+                        @if($legalEntity)
+                            <p class="font-medium text-[#2B2418]" dir="ltr">{{ $legalEntity }}</p>
+                        @endif
                         @if($businessNib)
-                            <p class="text-[#5A503E]">{{ __('site.footer.nib_label') }} : {{ $businessNib }}</p>
+                            <p class="text-[#5A503E] text-xs" dir="ltr">{{ __('site.footer.nib_label') }} : {{ $businessNib }}</p>
+                        @endif
+                        @if($legalAhu)
+                            <p class="text-[#5A503E] text-xs" dir="ltr">{{ __('site.footer.ahu_label') }} : {{ $legalAhu }}</p>
                         @endif
                     </div>
                     @if($officeAddress)

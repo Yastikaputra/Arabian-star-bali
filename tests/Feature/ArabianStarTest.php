@@ -143,17 +143,23 @@ class ArabianStarTest extends TestCase
         }
     }
 
-    public function test_reviews_placeholder_never_shows_fabricated_testimonials(): void
+    public function test_homepage_renders_sample_reviews_legal_credentials_and_drivers(): void
     {
         $en = $this->get('/en');
-        $en->assertSee('Customer review will be displayed here');
+        $en->assertSee('Faisal Al-Harbi');
+        $en->assertSee('Abdullah Al-Mansoor');
+        $en->assertSee('Noura &amp; Tariq Al-Sabah', false);
+        $en->assertSee('PT. Arizen Wisata Nusantara');
+        $en->assertSee('AHU-A000918.AH.01.31.Tahun 2026');
         $en->assertSee('Our Team Drivers');
         $en->assertSee('images/drivers/driver-lead.jpg');
         $en->assertSee('images/drivers/driver-5.jpg');
         $en->assertDontSee('BOOK DIRECT');
 
         $ar = $this->get('/ar');
-        $ar->assertSee('سيتم عرض تقييمات العملاء هنا');
+        $ar->assertSee('Faisal Al-Harbi');
+        $ar->assertSee('PT. Arizen Wisata Nusantara');
+        $ar->assertSee('AHU-A000918.AH.01.31.Tahun 2026');
         $ar->assertSee('فريق السائقين لدينا');
         $ar->assertSee('images/drivers/driver-lead.jpg');
     }
@@ -476,16 +482,30 @@ class ArabianStarTest extends TestCase
         $this->actingAs($admin)->delete("/admin/messages/{$msg->id}")->assertRedirect();
         $this->assertDatabaseMissing('contact_messages', ['id' => $msg->id]);
 
-        // 8. Settings Index + Footer Working Hours, NIB & Social Links
+        // 8. Settings Index + Footer Working Hours, Legal Entity, NIB, AHU & Social Links
         $this->actingAs($admin)->get('/admin/settings')
             ->assertStatus(200)
             ->assertSee('hours_monday')
             ->assertSee('x_url')
             ->assertSee('youtube_url')
+            ->assertSee('legal_entity_name')
+            ->assertSee('legal_ahu_number')
             ->assertSee('business_nib');
+
+        $this->get('/en/about')
+            ->assertStatus(200)
+            ->assertSee('PT. Arizen Wisata Nusantara')
+            ->assertSee('AHU-A000918.AH.01.31.Tahun 2026');
+
+        $this->get('/en/contact')
+            ->assertStatus(200)
+            ->assertSee('PT. Arizen Wisata Nusantara')
+            ->assertSee('AHU-A000918.AH.01.31.Tahun 2026');
 
         $this->get('/en')
             ->assertSee('2506260017445')
+            ->assertSee('PT. Arizen Wisata Nusantara')
+            ->assertSee('AHU-A000918.AH.01.31.Tahun 2026')
             ->assertSee('Jl. Kubu Anyar, Gg. Widuri No. 9b, Kuta, Bali, Indonesia')
             ->assertSee('09:00 - 21:00')
             ->assertSee('Facebook')

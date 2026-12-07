@@ -17,6 +17,16 @@
                 <p class="text-base text-[#333333] leading-relaxed">
                     {{ __('site.about.intro_body') }}
                 </p>
+                @php
+                    $legalEntity = \App\Models\WebsiteSetting::val('legal_entity_name', $currentLocale, 'PT. Arizen Wisata Nusantara');
+                    $businessNib = \App\Models\WebsiteSetting::val('business_nib', $currentLocale, '2506260017445');
+                    $legalAhu = \App\Models\WebsiteSetting::val('legal_ahu_number', $currentLocale, 'AHU-A000918.AH.01.31.Tahun 2026');
+                @endphp
+                <div class="bg-[#FAF6EC] border border-[#E8DFCE] rounded-[6px] p-4 space-y-1 text-sm">
+                    <span class="block text-xs uppercase tracking-[0.12em] font-semibold text-[#7A5406]">{{ __('site.footer.legal_label') }}</span>
+                    <p class="font-semibold text-[#2B2418]" dir="ltr">{{ $legalEntity }}</p>
+                    <p class="text-xs text-[#5A503E]" dir="ltr">{{ __('site.footer.nib_label') }} : {{ $businessNib }} &middot; {{ __('site.footer.ahu_label') }} : {{ $legalAhu }}</p>
+                </div>
             </div>
             <div class="lg:col-span-6" data-reveal>
                 <div class="aspect-[4/3] rounded-[8px] overflow-hidden border border-[#E5E5E5] bg-neutral-100">

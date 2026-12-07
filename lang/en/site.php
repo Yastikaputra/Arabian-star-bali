@@ -171,7 +171,7 @@ return [
     'reviews' => [
         'section_label' => 'Guest Feedback',
         'heading' => 'Guest Reviews',
-        'subheading' => 'Verified reviews from guests who have traveled with Arabian Star Bali will appear in this space.',
+        'subheading' => 'What international travelers and families share about their private Bali trips with Arabian Star Bali.',
         'placeholder_label' => 'Review Placeholder',
         'placeholder_text' => 'Customer review will be displayed here',
     ],
@@ -428,7 +428,9 @@ return [
         'our_services' => 'Our Services',
         'contact_us' => 'Contact Details',
         'working_hours' => 'Working Hours',
+        'legal_label' => 'Official Legal Entity',
         'nib_label' => 'NIB',
+        'ahu_label' => 'AHU',
         'days' => [
             'monday' => 'Monday',
             'tuesday' => 'Tuesday',

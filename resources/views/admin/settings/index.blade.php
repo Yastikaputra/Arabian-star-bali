@@ -113,9 +113,19 @@
                     <input id="cname-ar" type="text" name="settings[company_name][ar]" dir="rtl" value="{{ $settings['company_name']->value_ar ?? '' }}"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
-                <div class="md:col-span-2">
+                <div>
+                    <label for="legal-entity-name" class="block text-xs text-[#A79F8B] mb-1.5">Legal Entity / Company Name (PT)</label>
+                    <input id="legal-entity-name" type="text" name="settings[legal_entity_name][en]" value="{{ $settings['legal_entity_name']->value_en ?? 'PT. Arizen Wisata Nusantara' }}"
+                           class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                </div>
+                <div>
                     <label for="business-nib" class="block text-xs text-[#A79F8B] mb-1.5">Business Registration / NIB Number</label>
                     <input id="business-nib" type="text" name="settings[business_nib][en]" value="{{ $settings['business_nib']->value_en ?? '2506260017445' }}"
+                           class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="legal-ahu-number" class="block text-xs text-[#A79F8B] mb-1.5">SK Kemenkumham / AHU Registration Number</label>
+                    <input id="legal-ahu-number" type="text" name="settings[legal_ahu_number][en]" value="{{ $settings['legal_ahu_number']->value_en ?? 'AHU-A000918.AH.01.31.Tahun 2026' }}"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
                 <div>

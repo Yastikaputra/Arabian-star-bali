@@ -25,7 +25,9 @@ class SettingController extends Controller
         $keys = [
             'company_name',
             'company_tagline',
+            'legal_entity_name',
             'business_nib',
+            'legal_ahu_number',
             'whatsapp_number',
             'whatsapp_display',
             'contact_email',

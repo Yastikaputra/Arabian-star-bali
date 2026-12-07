@@ -193,9 +193,12 @@
                         <blockquote data-reveal class="bg-[#FAF6EC] border border-[#E6DEC8] rounded-[6px] p-6 flex flex-col justify-between">
                             <div>
                                 @if($review->rating)
-                                    <p class="text-xs font-semibold text-[#7A5406] mb-3" aria-label="{{ $review->rating }} out of 5">
-                                        {{ $review->rating }} / 5
-                                    </p>
+                                    <div class="flex items-center gap-1 text-[#E0B34E] text-sm mb-3" aria-label="{{ $review->rating }} out of 5">
+                                        @for($star = 1; $star <= 5; $star++)
+                                            <span aria-hidden="true">{{ $star <= $review->rating ? '★' : '☆' }}</span>
+                                        @endfor
+                                        <span class="ms-1 text-xs font-semibold text-[#7A5406]">{{ $review->rating }}.0</span>
+                                    </div>
                                 @endif
                                 <p class="text-sm sm:text-base text-[#2B2418] leading-relaxed mb-5">
                                     "{{ $review->localized('content', $currentLocale) }}"

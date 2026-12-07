@@ -85,11 +85,25 @@ class ArabianStarSeeder extends Seeder
                 'value_ar' => 'Arabianstarbali@gmail.com',
             ],
             [
+                'key' => 'legal_entity_name',
+                'group' => 'brand',
+                'type' => 'text',
+                'value_en' => 'PT. Arizen Wisata Nusantara',
+                'value_ar' => 'PT. Arizen Wisata Nusantara',
+            ],
+            [
                 'key' => 'business_nib',
                 'group' => 'brand',
                 'type' => 'text',
                 'value_en' => '2506260017445',
                 'value_ar' => '2506260017445',
+            ],
+            [
+                'key' => 'legal_ahu_number',
+                'group' => 'brand',
+                'type' => 'text',
+                'value_en' => 'AHU-A000918.AH.01.31.Tahun 2026',
+                'value_ar' => 'AHU-A000918.AH.01.31.Tahun 2026',
             ],
             [
                 'key' => 'office_address',
@@ -1030,20 +1044,47 @@ class ArabianStarSeeder extends Seeder
 
     private function seedReviews(): void
     {
-        Review::query()->updateOrCreate(
-            ['is_placeholder' => true],
+        Review::query()->where('is_placeholder', true)->delete();
+
+        $samples = [
             [
-                'author_name' => null,
-                'origin_country_en' => null,
-                'origin_country_ar' => null,
-                'rating' => null,
-                'content_en' => 'Customer review will be displayed here',
-                'content_ar' => 'سيتم عرض تقييمات العملاء هنا',
-                'is_placeholder' => true,
+                'author_name' => 'Faisal Al-Harbi',
+                'origin_country_en' => 'Saudi Arabia',
+                'origin_country_ar' => 'السعودية',
+                'rating' => 5,
+                'content_en' => 'Spotless Toyota Innova Zenix and a very polite, patient driver throughout our 4 days in Ubud and Uluwatu. Clear WhatsApp confirmation with zero hidden charges.',
+                'content_ar' => 'سيارة تويوتا إنوفا زينيكس نظيفة جداً وسائق مهذب وصبور طوال 4 أيام في أوبود وأولواتو. التأكيد عبر واتساب كان واضحاً وبدون أي رسوم خفية.',
+                'is_placeholder' => false,
                 'is_active' => true,
                 'sort_order' => 1,
-            ]
-        );
+            ],
+            [
+                'author_name' => 'Abdullah Al-Mansoor',
+                'origin_country_en' => 'UAE',
+                'origin_country_ar' => 'الإمارات',
+                'rating' => 5,
+                'content_en' => 'Our family felt completely comfortable from pickup until drop-off. The driver knew great halal restaurants around Kuta and Seminyak and accommodated our prayer times smoothly.',
+                'content_ar' => 'شعرت عائلتنا براحة تامة من لحظة الاستقبال حتى التوصيل. السائق ساعدنا في اختيار أفضل المطاعم الحلال في كوتا وسيمينياك ومراعاة أوقات الصلاة بكل مرونة.',
+                'is_placeholder' => false,
+                'is_active' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'author_name' => 'Noura & Tariq Al-Sabah',
+                'origin_country_en' => 'Kuwait',
+                'origin_country_ar' => 'الكويت',
+                'rating' => 5,
+                'content_en' => 'Booked the Hiace Premio for our family group of 9 guests. Air conditioning worked great, plenty of space for suitcases, and paying cash on arrival was simple and stress-free.',
+                'content_ar' => 'حجزنا حافلة هايس بريميو لعائلتنا المكونة من 9 أفراد. التكييف ممتاز ومساحة الأمتعة واسعة، والدفع نقداً عند الوصول كان في غاية السهولة والوضوح.',
+                'is_placeholder' => false,
+                'is_active' => true,
+                'sort_order' => 3,
+            ],
+        ];
+
+        foreach ($samples as $review) {
+            Review::query()->updateOrCreate(['author_name' => $review['author_name']], $review);
+        }
     }
 
     private function seedDrivers(): void

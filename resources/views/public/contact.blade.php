@@ -5,6 +5,9 @@
         $email = \App\Models\WebsiteSetting::val('contact_email', $currentLocale);
         $address = \App\Models\WebsiteSetting::val('office_address', $currentLocale);
         $hours = \App\Models\WebsiteSetting::val('operating_hours', $currentLocale);
+        $legalEntity = \App\Models\WebsiteSetting::val('legal_entity_name', $currentLocale, 'PT. Arizen Wisata Nusantara');
+        $businessNib = \App\Models\WebsiteSetting::val('business_nib', $currentLocale, '2506260017445');
+        $legalAhu = \App\Models\WebsiteSetting::val('legal_ahu_number', $currentLocale, 'AHU-A000918.AH.01.31.Tahun 2026');
         $mapsUrl = \App\Models\WebsiteSetting::val('google_maps_embed_url', 'en');
         $waUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::generalMessage($currentLocale));
     @endphp
@@ -52,6 +55,21 @@
                         <h2 class="text-xs uppercase tracking-[0.12em] font-semibold text-[#8A6008] mb-1">{{ __('site.contact.hours_label') }}</h2>
                         <p class="text-sm text-[#444444]">{{ $hours }}</p>
                     </div>
+
+                    @if($legalEntity || $legalAhu || $businessNib)
+                        <div class="pt-4 border-t border-[#E5E5E5] space-y-1">
+                            <h2 class="text-xs uppercase tracking-[0.12em] font-semibold text-[#8A6008] mb-1">{{ __('site.footer.legal_label') }}</h2>
+                            @if($legalEntity)
+                                <p class="text-sm font-medium text-[#2B2418]" dir="ltr">{{ $legalEntity }}</p>
+                            @endif
+                            @if($businessNib)
+                                <p class="text-xs text-[#555555]" dir="ltr">{{ __('site.footer.nib_label') }} : {{ $businessNib }}</p>
+                            @endif
+                            @if($legalAhu)
+                                <p class="text-xs text-[#555555]" dir="ltr">{{ __('site.footer.ahu_label') }} : {{ $legalAhu }}</p>
+                            @endif
+                        </div>
+                    @endif
                 </div>
 
                 @if($mapsUrl)

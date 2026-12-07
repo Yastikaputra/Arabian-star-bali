@@ -5,7 +5,7 @@
 @section('content')
     <div class="mb-7">
         <h1 class="font-heading text-3xl text-[#EFE9DA]">Manage Guest Reviews</h1>
-        <p class="text-sm text-[#A79F8B] mt-1">Keep the honest placeholder active until real verified customer reviews are added below.</p>
+        <p class="text-sm text-[#A79F8B] mt-1">Add, edit, reorder, hide/show, or delete customer reviews displayed on the homepage.</p>
     </div>
 
     {{-- Add Review --}}
@@ -47,34 +47,66 @@
         </div>
     </form>
 
-    {{-- Existing Reviews --}}
+    {{-- Existing Reviews (Inline Editable + Toggle + Delete) --}}
     <div class="space-y-4">
         @foreach($reviews as $review)
-            <div class="bg-[#0B0A08] border border-[#E0B34E]/20 rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div class="flex items-center gap-3">
-                        <span class="font-medium text-[#EFE9DA]">{{ $review->author_name ?: 'Placeholder Entry' }}</span>
-                        @if($review->is_placeholder)
-                            <span class="px-2 py-0.5 rounded bg-[#E0B34E]/20 border border-[#E0B34E]/40 text-[11px] text-[#F3D88A]">Placeholder</span>
-                        @endif
+            <div class="bg-[#0B0A08] border border-[#E0B34E]/20 rounded-xl p-5 space-y-4">
+                <form method="POST" action="{{ route('admin.reviews.update', $review) }}" class="space-y-3">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="is_active" value="{{ $review->is_active ? 1 : 0 }}">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Guest Name</label>
+                            <input type="text" name="author_name" value="{{ $review->author_name }}" class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Country (EN)</label>
+                            <input type="text" name="origin_country_en" value="{{ $review->origin_country_en }}" class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Country (AR)</label>
+                            <input type="text" name="origin_country_ar" dir="rtl" value="{{ $review->origin_country_ar }}" class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Rating (1-5)</label>
+                            <input type="number" name="rating" min="1" max="5" value="{{ $review->rating ?? 5 }}" class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Order</label>
+                            <input type="number" name="sort_order" min="0" value="{{ $review->sort_order ?? 0 }}" class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3 text-xs">
-                        <form method="POST" action="{{ route('admin.reviews.toggle-active', $review) }}">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="px-2.5 py-1 rounded border {{ $review->is_active ? 'border-emerald-500/40 text-emerald-300' : 'border-red-500/40 text-red-300' }}">
-                                {{ $review->is_active ? 'Active' : 'Hidden' }}
-                            </button>
-                        </form>
-                        <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('Delete this review?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="text-red-300 hover:underline">Delete</button>
-                        </form>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Review Content (EN)</label>
+                            <textarea name="content_en" rows="2" required class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">{{ $review->content_en }}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-[#A79F8B] mb-1">Review Content (AR)</label>
+                            <textarea name="content_ar" dir="rtl" rows="2" required class="w-full px-3 py-1.5 rounded bg-black border border-[#E0B34E]/25 text-xs text-[#EFE9DA]">{{ $review->content_ar }}</textarea>
+                        </div>
                     </div>
-                </div>
-                <p class="text-sm text-[#EFE9DA]/90">{{ $review->content_en }}</p>
-                <p class="text-sm text-[#A79F8B] mt-1" dir="rtl">{{ $review->content_ar }}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <button type="submit" class="px-4 py-1.5 rounded bg-[#E0B34E]/20 border border-[#E0B34E]/45 text-xs text-[#F3D88A] font-medium hover:bg-[#E0B34E] hover:text-black">
+                            Save Changes
+                        </button>
+                </form>
+                        <div class="flex items-center gap-3 text-xs">
+                            <form method="POST" action="{{ route('admin.reviews.toggle-active', $review) }}">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="px-2.5 py-1 rounded border {{ $review->is_active ? 'border-emerald-500/40 text-emerald-300' : 'border-red-500/40 text-red-300' }}">
+                                    {{ $review->is_active ? 'Visible' : 'Hidden' }}
+                                </button>
+                            </form>
+                            <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('Delete this review?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-300 hover:underline">Delete</button>
+                            </form>
+                        </div>
+                    </div>
             </div>
         @endforeach
     </div>
