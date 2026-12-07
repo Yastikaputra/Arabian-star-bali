@@ -41,7 +41,7 @@
             <p class="mt-4 text-sm sm:text-base text-[#2B2418] leading-relaxed max-w-2xl mx-auto">
                 {{ __('site.welcome.body') }}
             </p>
-            <p class="mt-6 text-sm font-semibold text-[#2B2418]">
+            <p class="mt-5 text-sm font-semibold text-[#2B2418]">
                 {{ __('site.welcome.prompt') }}
             </p>
 
@@ -64,19 +64,21 @@
         </div>
     </section>
 
-    {{-- 3. Fleet Collage Showcase + Value Copy + Bronze CTA Band --}}
+    {{-- 3. Fleet Collage Showcase + Value & Booking Policy + BOOK A CAR NOW Band (matching balihiredriver.com) --}}
     <section class="bg-white pb-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-8">
                 @foreach([
                     ['src' => 'images/cars/toyota-avanza.jpg', 'name' => 'Avanza / Xenia Facelift'],
+                    ['src' => 'images/cars/suzuki-xl7.jpg', 'name' => 'Suzuki XL7'],
+                    ['src' => 'images/cars/toyota-innova-reborn.jpg', 'name' => 'Toyota Innova Reborn'],
                     ['src' => 'images/cars/toyota-innova-zenix.jpg', 'name' => 'Toyota Innova Zenix'],
                     ['src' => 'images/cars/toyota-hiace-premio.jpg', 'name' => 'Toyota Hiace Premio'],
                     ['src' => 'images/cars/toyota-alphard.jpg', 'name' => 'Toyota Alphard'],
                 ] as $carImg)
                     <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}"
-                       class="block bg-white p-1.5 shadow-[0_3px_14px_rgba(43,36,24,0.12)] transition-transform duration-300 hover:-translate-y-1">
-                        <img src="{{ asset($carImg['src']) }}" alt="{{ $carImg['name'] }}" width="1000" height="747" loading="lazy" class="w-full aspect-[4/3] object-cover">
+                       class="block bg-white p-2 border border-[#ECE4D3] shadow-[0_3px_14px_rgba(43,36,24,0.08)] transition-transform duration-300 hover:-translate-y-1">
+                        <img src="{{ asset($carImg['src']) }}" alt="{{ $carImg['name'] }}" width="1000" height="750" loading="lazy" class="w-full aspect-[4/3] object-cover">
                     </a>
                 @endforeach
             </div>
@@ -95,7 +97,7 @@
         </div>
     </div>
 
-    {{-- 4. Full-Width Service Highlight Photo Band --}}
+    {{-- 4. Full-Width Charter Inclusions Band (matching balihiredriver.com mid photo band) --}}
     <section class="relative overflow-hidden bg-[#4A3408] py-14 sm:py-16">
         <div class="absolute inset-0">
             <img src="{{ asset('images/packages/bali-multiday.jpg') }}" alt="{{ __('site.highlight_band.heading') }}" width="1000" height="747" loading="lazy" class="w-full h-full object-cover opacity-40">
@@ -111,65 +113,28 @@
         </div>
     </section>
 
-    {{-- 5. Our Services (4 Clean Cards on White Canvas) --}}
+    {{-- 5. Tour Ideas Photo Collage + Summary + TOUR IDEAS View-More Band (matching balihiredriver.com) --}}
     <section class="bg-white py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
-                <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.services.heading') }}</h2>
-                <div class="section-divider"></div>
-                <p class="text-sm sm:text-base text-[#5A503E] mt-4 leading-relaxed">
-                    {{ __('site.services.subheading') }}
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @foreach(__('site.services.items') as $service)
-                    <article data-reveal class="group flex flex-col bg-white text-center">
-                        <a href="{{ route($service['route'], array_merge(['locale' => $currentLocale], $service['params'])) }}"
-                           class="block aspect-[4/3] rounded-[10px] overflow-hidden mb-4 border border-[#EFE8D8]">
-                            <img
-                                src="{{ asset($service['image']) }}"
-                                alt="{{ $service['title'] }}"
-                                width="1000"
-                                height="747"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            >
-                        </a>
-                        <h3 class="font-heading text-lg text-[#2B2418] mb-1.5">{{ $service['title'] }}</h3>
-                        <p class="text-sm text-[#5A503E] leading-relaxed mb-4 flex-1">
-                            {{ $service['description'] }}
-                        </p>
-                        <div>
-                            <a href="{{ route($service['route'], array_merge(['locale' => $currentLocale], $service['params'])) }}"
-                               class="btn-gold">
-                                {{ __('site.services.explore_more') }}
-                            </a>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- 6. Our Car Fleet & Daily Rates + Bronze CTA Band --}}
-    <section class="bg-[#FAF6EC] border-t border-[#ECE4D3] py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
-                <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.home_packages.heading') }}</h2>
-                <div class="section-divider"></div>
-                <p class="text-sm sm:text-base text-[#5A503E] mt-4 leading-relaxed">
-                    {{ __('site.home_packages.subheading') }}
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                @foreach($vehicles as $vehicle)
-                    <x-vehicle-card :vehicle="$vehicle" :locale="$currentLocale" />
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                @foreach([
+                    ['src' => 'images/packages/ubud-highlights.jpg', 'alt' => 'Ubud Rice Terraces'],
+                    ['src' => 'images/packages/kintamani-volcano.jpg', 'alt' => 'Mount Batur Kintamani'],
+                    ['src' => 'images/packages/nusa-penida-west.jpg', 'alt' => 'Kelingking Beach Nusa Penida'],
+                    ['src' => 'images/gallery/tirta-empul.jpg', 'alt' => 'Tirta Empul Bali'],
+                    ['src' => 'images/packages/uluwatu-southern.jpg', 'alt' => 'Uluwatu Cliffside Temple'],
+                    ['src' => 'images/packages/bali-multiday.jpg', 'alt' => 'Bali Highland Resort View'],
+                    ['src' => 'images/gallery/jimbaran-dining.jpg', 'alt' => 'Jimbaran Bay Sunset Dinner'],
+                    ['src' => 'images/gallery/ubud-coffee.jpg', 'alt' => 'Bali Highland Coffee Plantation'],
+                ] as $destImg)
+                    <a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}"
+                       class="block bg-white p-1.5 shadow-[0_3px_14px_rgba(43,36,24,0.12)] transition-transform duration-300 hover:-translate-y-1">
+                        <img src="{{ asset($destImg['src']) }}" alt="{{ $destImg['alt'] }}" width="1000" height="747" loading="lazy" class="w-full aspect-[4/3] object-cover">
+                    </a>
                 @endforeach
             </div>
 
-            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto mt-10">
+            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto">
                 {{ __('site.tour_band.summary') }}
             </p>
         </div>
@@ -177,52 +142,36 @@
 
     <div class="bg-[#7A5406] py-7">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
+            <a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
                 {{ __('site.tour_band.cta') }}
             </a>
         </div>
     </div>
 
-    {{-- 7. Why Choose Us (3-Column Centered Antique Bronze Circle + Gold Icon) --}}
-    <section class="bg-white py-14 sm:py-20">
+    {{-- 6. Charter & Booking Policies (No Deposit, Free Cancellation, 10h Charter & Coverage Policy) --}}
+    <section class="bg-[#FAF6EC] border-t border-[#ECE4D3] py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
-                <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.why.heading') }}</h2>
+            <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
+                <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.policies_home.heading') }}</h2>
                 <div class="section-divider"></div>
                 <p class="text-sm sm:text-base text-[#5A503E] mt-4 leading-relaxed">
-                    {{ __('site.why.subheading') }}
+                    {{ __('site.policies_home.subheading') }}
                 </p>
             </div>
 
-            @php
-                $whyIcons = [
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>',
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17a2 2 0 11-4 0 2 2 0 014 0zm14 0a2 2 0 11-4 0 2 2 0 014 0zM3 13l1.5-5.5A2 2 0 016.4 6h11.2a2 2 0 011.9 1.5L21 13v4h-2m-14 0H3v-4z"/>',
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>',
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>',
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>',
-                ];
-            @endphp
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-                @foreach(__('site.why.items') as $idx => $item)
-                    <div data-reveal class="text-center px-2">
-                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#7A5406] text-[#F3D88A] flex items-center justify-center">
-                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                {!! $whyIcons[$idx] ?? '' !!}
-                            </svg>
-                        </div>
-                        <h3 class="font-heading text-xl text-[#7A5406] mb-2">{{ $item['title'] }}</h3>
-                        <p class="text-sm text-[#5A503E] leading-relaxed">{{ $item['detail'] }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                @foreach(__('site.policies_home.items') as $policy)
+                    <div data-reveal class="bg-white border border-[#E5DEC9] rounded-[6px] p-6 flex flex-col">
+                        <h3 class="font-heading text-lg text-[#7A5406] mb-2">{{ $policy['title'] }}</h3>
+                        <p class="text-sm text-[#4A4235] leading-relaxed">{{ $policy['detail'] }}</p>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- 8. Guest Reviews --}}
-    <section class="bg-[#FAF6EC] border-t border-[#ECE4D3] py-14 sm:py-16">
+    {{-- 7. Guest Reviews --}}
+    <section class="bg-white border-t border-[#ECE4D3] py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
                 <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.reviews.heading') }}</h2>
@@ -237,7 +186,7 @@
             @if($realReviews->isNotEmpty())
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($realReviews as $review)
-                        <blockquote data-reveal class="bg-white border border-[#E6DEC8] rounded-[6px] p-6 flex flex-col justify-between">
+                        <blockquote data-reveal class="bg-[#FAF6EC] border border-[#E6DEC8] rounded-[6px] p-6 flex flex-col justify-between">
                             <div>
                                 @if($review->rating)
                                     <p class="text-xs font-semibold text-[#7A5406] mb-3" aria-label="{{ $review->rating }} out of 5">
@@ -248,7 +197,7 @@
                                     "{{ $review->localized('content', $currentLocale) }}"
                                 </p>
                             </div>
-                            <footer class="pt-4 border-t border-[#EFE8D8] text-sm">
+                            <footer class="pt-4 border-t border-[#E6DEC8] text-sm">
                                 <span class="font-semibold text-[#2B2418]">{{ $review->author_name }}</span>
                                 @if($review->localized('origin_country', $currentLocale))
                                     <span class="text-[#7A705D]"> · {{ $review->localized('origin_country', $currentLocale) }}</span>
@@ -258,7 +207,7 @@
                     @endforeach
                 </div>
             @else
-                <div data-reveal class="bg-white border border-[#E6DEC8] rounded-[6px] p-8 sm:p-10 text-center max-w-3xl mx-auto">
+                <div data-reveal class="bg-[#FAF6EC] border border-[#E6DEC8] rounded-[6px] p-8 sm:p-10 text-center max-w-3xl mx-auto">
                     <span class="inline-block text-xs uppercase tracking-[0.16em] text-[#7A5406] font-semibold mb-2">
                         {{ __('site.reviews.placeholder_label') }}
                     </span>
@@ -270,13 +219,13 @@
         </div>
     </section>
 
-    {{-- 9. Our Team Drivers (modeled on balihiredriver.com circular portrait grid) --}}
+    {{-- 8. Our Team Drivers (modeled on balihiredriver.com circular portrait grid) --}}
     @if($drivers->isNotEmpty())
         @php
             $leadDrivers = $drivers->where('is_lead', true);
             $teamDrivers = $drivers->where('is_lead', false);
         @endphp
-        <section class="bg-white border-t border-[#ECE4D3] py-14 sm:py-20">
+        <section class="bg-[#FAF6EC] border-t border-[#ECE4D3] py-14 sm:py-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
                     <h2 class="font-heading text-2xl sm:text-4xl text-[#7A5406]">{{ __('site.drivers.heading') }}</h2>
@@ -292,7 +241,7 @@
                                     <img src="{{ $driver->photoUrl() }}" alt="{{ $driver->name }}" width="144" height="144" loading="lazy"
                                          class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full object-cover border-2 border-[#E0B34E] mb-3 shadow-sm">
                                 @else
-                                    <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-[#FAF6EC] border-2 border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
+                                    <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-white border-2 border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
                                         <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                         </svg>
@@ -314,7 +263,7 @@
                                     <img src="{{ $driver->photoUrl() }}" alt="{{ $driver->name }}" width="120" height="120" loading="lazy"
                                          class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full object-cover border border-[#E0B34E] mb-3 shadow-sm">
                                 @else
-                                    <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-[#FAF6EC] border border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-white border border-[#E0B34E] flex items-center justify-center text-[#7A5406] mb-3">
                                         <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                         </svg>

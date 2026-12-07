@@ -57,19 +57,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 });
 
-// Localized Public Routes (/en/* and /ar/*)
+// Localized Public Routes (/ar/* and /en/*)
 Route::prefix('{locale}')
     ->where(['locale' => 'en|ar'])
     ->middleware('set.locale')
     ->group(function () {
         Route::get('/', [PublicController::class, 'home'])->name('home');
-        Route::get('/packages', [PublicController::class, 'packages'])->name('packages.index');
-        Route::get('/packages/{slug}', [PublicController::class, 'packageShow'])->name('packages.show');
         Route::get('/cars', [PublicController::class, 'cars'])->name('cars.index');
+        Route::get('/tour-ideas', [PublicController::class, 'tourIdeas'])->name('tour-ideas.index');
+        Route::get('/tour-ideas/{slug}', [PublicController::class, 'tourIdeaShow'])->name('tour-ideas.show');
         Route::get('/gallery', [PublicController::class, 'gallery'])->name('gallery.index');
+        Route::get('/things-to-do', [PublicController::class, 'thingsToDo'])->name('things-to-do.index');
         Route::get('/about', [PublicController::class, 'about'])->name('about');
-        Route::get('/airport-transfer', [PublicController::class, 'airportTransfer'])->name('airport-transfer.index');
         Route::get('/how-to-book', [PublicController::class, 'howToBook'])->name('how-to-book');
         Route::get('/contact', [PublicController::class, 'contact'])->name('contact.index');
         Route::post('/contact', [PublicController::class, 'storeContact'])->name('contact.store');
+
+        // Legacy redirects
+        Route::get('/packages', [PublicController::class, 'packages'])->name('packages.index');
+        Route::get('/packages/{slug}', [PublicController::class, 'packageShow'])->name('packages.show');
+        Route::get('/airport-transfer', [PublicController::class, 'airportTransfer'])->name('airport-transfer.index');
     });

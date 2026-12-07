@@ -10,7 +10,7 @@
 @endphp
 
 <article data-reveal class="group flex flex-col bg-white border border-[#E8E1D3] rounded-[8px] overflow-hidden transition-shadow duration-300 hover:shadow-[0_6px_22px_rgba(122,84,6,0.10)]">
-    <a href="{{ route('packages.show', ['locale' => $locale, 'slug' => $package->slug]) }}" class="block relative aspect-[4/3] overflow-hidden bg-[#FAF6EC]">
+    <a href="{{ route('tour-ideas.show', ['locale' => $locale, 'slug' => $package->slug]) }}" class="block relative aspect-[4/3] overflow-hidden bg-[#FAF6EC]">
         <img
             src="{{ $package->imageUrl() }}"
             alt="{{ $title }}"
@@ -30,7 +30,7 @@
         </div>
 
         <h3 class="font-heading text-xl text-[#2B2418] mb-2 leading-snug">
-            <a href="{{ route('packages.show', ['locale' => $locale, 'slug' => $package->slug]) }}" class="hover:text-[#7A5406] transition-colors">
+            <a href="{{ route('tour-ideas.show', ['locale' => $locale, 'slug' => $package->slug]) }}" class="hover:text-[#7A5406] transition-colors">
                 {{ $title }}
             </a>
         </h3>
@@ -46,19 +46,20 @@
         @endif
 
         <div class="mt-auto pt-4 border-t border-[#EFE8D8] mb-4">
-            <span class="block text-xs text-[#6B6251]">{{ __('site.packages.price_from') }}</span>
-            <span class="font-heading text-xl font-semibold text-[#7A5406]">{{ $package->formattedPrice() }}</span>
+            <a href="{{ route('cars.index', ['locale' => $locale]) }}" class="block text-xs text-[#7A5406] font-semibold hover:underline">
+                {{ __('site.packages.car_rate_note') }}
+            </a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a href="{{ route('packages.show', ['locale' => $locale, 'slug' => $package->slug]) }}"
+            <a href="{{ route('tour-ideas.show', ['locale' => $locale, 'slug' => $package->slug]) }}"
                class="btn-gold w-full">
                 {{ __('site.packages.view_details') }}
             </a>
             <a href="{{ $waUrl }}"
                target="_blank"
                rel="noopener noreferrer"
-               data-wa-track="package_card"
+               data-wa-track="tour_idea_card"
                data-wa-item="{{ $title }}"
                class="btn-bronze w-full">
                 {{ __('site.packages.book_whatsapp') }}

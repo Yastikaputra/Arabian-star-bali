@@ -38,9 +38,11 @@ class ArabianStarTest extends TestCase
         $paths = [
             '',
             '/cars',
+            '/tour-ideas',
+            '/tour-ideas/ubud-highlights-day-tour',
             '/gallery',
+            '/things-to-do',
             '/about',
-            '/airport-transfer',
             '/how-to-book',
             '/contact',
         ];
@@ -65,25 +67,48 @@ class ArabianStarTest extends TestCase
         $response->assertSee('/ar/gallery?category=bali_destinations', false);
     }
 
-    public function test_packages_routes_redirect_to_fleet_cars_page(): void
+    public function test_legacy_routes_redirect_cleanly(): void
     {
-        $this->get('/en/packages')->assertStatus(301)->assertRedirect('/en/cars');
-        $this->get('/ar/packages')->assertStatus(301)->assertRedirect('/ar/cars');
-        $this->get('/en/packages/ubud-highlights-day-tour')->assertStatus(301)->assertRedirect('/en/cars');
+        $this->get('/en/airport-transfer')->assertStatus(301)->assertRedirect('/en/cars');
+        $this->get('/ar/airport-transfer')->assertStatus(301)->assertRedirect('/ar/cars');
+        $this->get('/en/packages')->assertStatus(301)->assertRedirect('/en/tour-ideas');
+        $this->get('/ar/packages')->assertStatus(301)->assertRedirect('/ar/tour-ideas');
+        $this->get('/en/packages/ubud-highlights-day-tour')->assertStatus(301)->assertRedirect('/en/tour-ideas/ubud-highlights-day-tour');
     }
 
-    public function test_homepage_focuses_on_fleet_without_destination_tour_pricing(): void
+    public function test_homepage_matches_reference_collage_and_policies_flow(): void
     {
         $response = $this->get('/en');
         $response->assertStatus(200);
-        $response->assertSee('Our Fleet &amp; 10-Hour Rates', false);
-        $response->assertSee('Avanza / Xenia Facelift');
-        $response->assertSee('$35');
+        $response->assertSee('Book a Car Now');
+        $response->assertSee('Tour Ideas');
+        $response->assertSee('Things to Do');
+        $response->assertSee('Rental &amp; Booking Policies', false);
+        $response->assertSee('Our Team Drivers');
         $response->assertSee('https://wa.me/6281238836262?text=', false);
         $response->assertSee('Arabianstarbali@gmail.com');
         $response->assertSee('+6281238836262');
+        $response->assertDontSee('Airport Transfer');
         $response->assertDontSee('Popular Tour Packages');
-        $response->assertDontSee('Ubud Highlights Day Tour');
+        $response->assertDontSee('$47');
+    }
+
+    public function test_tour_ideas_and_detail_pages_show_routes_without_fake_route_pricing(): void
+    {
+        $index = $this->get('/en/tour-ideas');
+        $index->assertStatus(200);
+        $index->assertSee('Ubud Highlights');
+        $index->assertSee('View More');
+        $index->assertSee('Book by Vehicle: From $35 / 10 Hours');
+        $index->assertDontSee('$47');
+        $index->assertDontSee('750,000');
+
+        $detail = $this->get('/en/tour-ideas/ubud-highlights-day-tour');
+        $detail->assertStatus(200);
+        $detail->assertSee('Book by Vehicle: From $35 / 10 Hours');
+        $detail->assertSee('Book a Car');
+        $detail->assertDontSee('$47');
+        $detail->assertDontSee('750,000');
     }
 
     public function test_cars_page_lists_all_seven_client_vehicles_and_prices(): void
@@ -153,18 +178,21 @@ class ArabianStarTest extends TestCase
         $response->assertHeader('Content-Type', 'application/xml');
         $response->assertSee('/en/cars', false);
         $response->assertSee('/ar/cars', false);
-        $response->assertDontSee('/packages/', false);
+        $response->assertSee('/en/tour-ideas', false);
+        $response->assertSee('/en/things-to-do', false);
+        $response->assertSee('/ar/tour-ideas/ubud-highlights-day-tour', false);
+        $response->assertDontSee('/airport-transfer', false);
     }
 
     public function test_currency_defaults_to_usd_in_en_and_ar_and_supports_switching(): void
     {
-        $enHome = $this->get('/en');
-        $enHome->assertStatus(200);
-        $enHome->assertSee('$35');
+        $enCars = $this->get('/en/cars');
+        $enCars->assertStatus(200);
+        $enCars->assertSee('$35');
 
-        $arHome = $this->get('/ar');
-        $arHome->assertStatus(200);
-        $arHome->assertSee('35 دولار');
+        $arCars = $this->get('/ar/cars');
+        $arCars->assertStatus(200);
+        $arCars->assertSee('35 دولار');
 
         $this->from('/en/cars')->get('/currency/SAR')->assertRedirect('/en/cars');
         $this->get('/en/cars')->assertSee('SAR ');

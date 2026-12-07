@@ -18,13 +18,12 @@ class DashboardController extends Controller
     public function index(): View
     {
         return view('admin.dashboard', [
-            'activePackagesCount' => TourPackage::active()->count(),
-            'totalPackagesCount' => TourPackage::count(),
+            'activePackagesCount' => TourPackage::active()->where('category', '!=', 'airport_transfer')->where('category', '!=', 'daily_car_rental')->count(),
+            'totalPackagesCount' => TourPackage::where('category', '!=', 'airport_transfer')->where('category', '!=', 'daily_car_rental')->count(),
             'activeVehiclesCount' => Vehicle::active()->count(),
             'totalVehiclesCount' => Vehicle::count(),
             'driversCount' => Driver::active()->count(),
             'galleryCount' => GalleryItem::active()->count(),
-            'transferZonesCount' => AirportTransferZone::active()->count(),
             'reviewsCount' => Review::where('is_placeholder', false)->active()->count(),
             'unreadMessagesCount' => ContactMessage::where('is_read', false)->count(),
             'recentMessages' => ContactMessage::latest()->limit(5)->get(),

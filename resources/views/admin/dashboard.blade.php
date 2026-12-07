@@ -6,14 +6,14 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
             <h1 class="font-heading text-3xl text-[#EFE9DA]">Dashboard Overview</h1>
-            <p class="text-sm text-[#A79F8B] mt-1">Manage tour packages, fleet vehicles, airport transfer rates, gallery photos, and global settings.</p>
+            <p class="text-sm text-[#A79F8B] mt-1">Manage vehicle fleet rates, tour ideas, drivers team, gallery photos, reviews, and global settings.</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-            <a href="{{ route('admin.packages.create') }}" class="min-h-[42px] inline-flex items-center px-4 py-2 rounded-lg bg-[#E0B34E] text-black text-sm font-semibold hover:bg-[#F3D88A]">
-                + Add Package
-            </a>
-            <a href="{{ route('admin.vehicles.create') }}" class="min-h-[42px] inline-flex items-center px-4 py-2 rounded-lg border border-[#E0B34E]/45 text-[#F3D88A] text-sm font-medium hover:bg-[#E0B34E]/15">
+            <a href="{{ route('admin.vehicles.create') }}" class="min-h-[42px] inline-flex items-center px-4 py-2 rounded-lg bg-[#E0B34E] text-black text-sm font-semibold hover:bg-[#F3D88A]">
                 + Add Vehicle
+            </a>
+            <a href="{{ route('admin.packages.create') }}" class="min-h-[42px] inline-flex items-center px-4 py-2 rounded-lg border border-[#E0B34E]/45 text-[#F3D88A] text-sm font-medium hover:bg-[#E0B34E]/15">
+                + Add Tour Idea
             </a>
         </div>
     </div>
@@ -32,19 +32,14 @@
 
     {{-- Live Database Inventory --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-        <a href="{{ route('admin.packages.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
-            <span class="text-xs text-[#A79F8B]">Tour Packages</span>
-            <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $activePackagesCount }} <span class="text-sm text-[#A79F8B]">/ {{ $totalPackagesCount }} total</span></p>
-        </a>
-
         <a href="{{ route('admin.vehicles.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
             <span class="text-xs text-[#A79F8B]">Active Vehicles</span>
             <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $activeVehiclesCount }} <span class="text-sm text-[#A79F8B]">/ {{ $totalVehiclesCount }} total</span></p>
         </a>
 
-        <a href="{{ route('admin.airport-zones.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
-            <span class="text-xs text-[#A79F8B]">Airport Transfer Zones</span>
-            <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $transferZonesCount }}</p>
+        <a href="{{ route('admin.packages.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">
+            <span class="text-xs text-[#A79F8B]">Tour Ideas</span>
+            <p class="font-heading text-3xl text-[#E0B34E] mt-1">{{ $activePackagesCount }} <span class="text-sm text-[#A79F8B]">/ {{ $totalPackagesCount }} total</span></p>
         </a>
 
         <a href="{{ route('admin.gallery.index') }}" class="bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-5 hover:border-[#E0B34E]/60 transition-colors">

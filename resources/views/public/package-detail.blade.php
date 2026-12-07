@@ -24,7 +24,7 @@
         <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-[#666666] mb-6 flex flex-wrap items-center gap-2">
             <a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#111111]">{{ __('site.nav.home') }}</a>
             <span aria-hidden="true">/</span>
-            <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:text-[#111111]">{{ __('site.package_detail.breadcrumb_packages') }}</a>
+            <a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}" class="hover:text-[#111111]">{{ __('site.package_detail.breadcrumb_packages') }}</a>
             <span aria-hidden="true">/</span>
             <span class="text-[#111111] font-medium">{{ $title }}</span>
         </nav>
@@ -121,20 +121,14 @@
                     </div>
                 </div>
 
-                {{-- Pricing Tiers by Group Size --}}
-                @if(!empty($tiers))
-                    <div class="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[6px] p-6">
-                        <h2 class="font-heading text-xl text-[#111111] mb-4">{{ __('site.package_detail.pricing_tiers') }}</h2>
-                        <div class="divide-y divide-[#E5E5E5]">
-                            @foreach($tiers as $tier)
-                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-                                    <span class="text-[#222222]">{{ $tier['label'] ?? '' }}</span>
-                                    <span class="font-heading text-lg font-semibold text-[#8A6008]">{{ \App\Support\SiteHelper::formatPrice($tier['price_idr'] ?? 0) }}</span>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
+                {{-- Car Charter Rate Note --}}
+                <div class="bg-[#FAF6EC] border border-[#E8DFCE] rounded-[6px] p-6">
+                    <h2 class="font-heading text-xl text-[#7A5406] mb-2">{{ __('site.package_detail.pricing_tiers') }}</h2>
+                    <p class="text-sm text-[#4A4235] leading-relaxed mb-4">{{ __('site.packages.demo_notice') }}</p>
+                    <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold">
+                        {{ __('site.hero.cta_packages') }}
+                    </a>
+                </div>
 
                 {{-- Important Notes --}}
                 @if(!empty($notes))
@@ -174,7 +168,9 @@
                 <div class="bg-[#FAFAFA] border border-[#DCDCDC] rounded-[6px] p-6 sm:p-7 space-y-5">
                     <div>
                         <span class="block text-xs uppercase tracking-[0.14em] text-[#666666] mb-1">{{ __('site.package_detail.starting_from') }}</span>
-                        <p class="font-heading text-3xl font-semibold text-[#8A6008]">{{ $package->formattedPrice() }}</p>
+                        <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="block font-heading text-2xl font-semibold text-[#8A6008] hover:underline">
+                            {{ __('site.packages.car_rate_note') }}
+                        </a>
                         <p class="text-xs text-[#555555] mt-1">{{ $duration }}</p>
                     </div>
 

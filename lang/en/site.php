@@ -15,22 +15,45 @@ return [
     ],
 
     'fleet_band' => [
-        'summary' => 'Travel around Bali with a courteous English-speaking driver and clean air-conditioned vehicles. Enjoy transparent rates, flexible routing, no deposit required, and no hidden costs.',
+        'summary' => 'Travel around Bali with a courteous English-speaking driver in clean air-conditioned vehicles. Easy booking, no deposit required, no hidden costs, and free schedule changes or cancellation before pickup.',
         'cta' => 'Book a Car Now',
     ],
 
     'highlight_band' => [
-        'heading' => 'Included With Every Private Charter',
+        'heading' => 'Included With Every 10-Hour Charter',
         'points' => [
-            'No deposit required when reserving your dates via WhatsApp',
-            'Fuel, parking fees, and private driver included in every 10-hour tour',
-            'Halal dining stops and prayer breaks arranged on request',
+            'No deposit or credit card required when booking via WhatsApp',
+            'Private driver, fuel, and air-conditioned vehicle included for 10 hours',
+            'Change or cancel your reservation free of charge before pickup',
         ],
     ],
 
     'tour_band' => [
-        'summary' => 'Choose the vehicle size that matches your family or group. Every 10-hour car charter includes a professional English/Indonesian-speaking driver, fuel, and air-conditioned comfort.',
-        'cta' => 'View Full Fleet & Rates',
+        'summary' => 'Plan your own itinerary or discuss ideas with your driver for the best route. Choose Ubud, Uluwatu, Kintamani, or Nusa Penida sightseeing ideas paired with your private car rental.',
+        'cta' => 'Tour Ideas',
+    ],
+
+    'policies_home' => [
+        'heading' => 'Rental & Booking Policies',
+        'subheading' => 'Clear terms designed so you know exactly what is included before confirming on WhatsApp.',
+        'items' => [
+            [
+                'title' => 'No Deposit & Free Cancellation',
+                'detail' => 'Book without a credit card and pay cash directly to your driver. Schedule updates or cancellations are free of charge before departure.',
+            ],
+            [
+                'title' => '10-Hour Daily Charter & Overtime',
+                'detail' => 'Standard car charter covers 10 consecutive hours with driver and fuel included. Extra hours are charged at 10% from the vehicle rate per hour.',
+            ],
+            [
+                'title' => 'Coverage Area & Remote Routes',
+                'detail' => 'Standard day rates cover Kuta, Seminyak, Canggu, Nusa Dua, Jimbaran, Sanur, Uluwatu, and Ubud. Remote North, East, or West Bali routes confirm fuel allowance upfront.',
+            ],
+            [
+                'title' => 'Per-Vehicle Transparent Rates',
+                'detail' => 'All prices ($35 to $150) are strictly per vehicle, never per passenger. Attraction tickets, meals, and parking/tolls are separate unless noted.',
+            ],
+        ],
     ],
 
     'drivers' => [
@@ -42,9 +65,11 @@ return [
     // Navigation
     'nav' => [
         'home' => 'Home',
-        'packages' => 'Packages',
-        'cars' => 'Our Cars',
+        'packages' => 'Tour Ideas',
+        'tour_ideas' => 'Tour Ideas',
+        'cars' => 'Book a Car',
         'gallery' => 'Gallery',
+        'things_to_do' => 'Things to Do',
         'about' => 'About Us',
         'contact' => 'Contact',
         'airport_transfer' => 'Airport Transfer',
@@ -151,49 +176,90 @@ return [
         'placeholder_text' => 'Customer review will be displayed here',
     ],
 
-    // Packages Page
+    // Tour Ideas Page
     'packages' => [
-        'page_title' => 'Bali Tour Packages',
-        'page_subtitle' => 'Filter private day tours, Nusa Penida excursions, airport transfers, and multi-day trips. Listed prices are editable demonstration rates.',
-        'all_categories' => 'All Categories',
-        'search_label' => 'Search packages',
-        'search_placeholder' => 'Search destination or tour name...',
+        'page_title' => 'Bali Tour Ideas',
+        'page_subtitle' => 'Curated route inspiration for your 10-hour private car charter. Select any route to view suggested stops, then choose your preferred vehicle from $35 / 10 Hours.',
+        'all_categories' => 'All Tour Ideas',
+        'search_label' => 'Search tour ideas',
+        'search_placeholder' => 'Search Ubud, Uluwatu, Kintamani...',
         'duration_label' => 'Duration',
         'all_durations' => 'All Durations',
         'duration_one_way' => 'One Way Transfer',
         'duration_full_day' => 'Full Day (10-11 Hours)',
         'duration_multi_day' => 'Multi-Day (2+ Days)',
-        'sort_label' => 'Sort by price',
+        'sort_label' => 'Sort',
         'sort_default' => 'Recommended Order',
-        'sort_low' => 'Price: Low to High',
-        'sort_high' => 'Price: High to Low',
-        'apply_filters' => 'Apply Filters',
+        'sort_low' => 'Order A-Z',
+        'sort_high' => 'Order Z-A',
+        'apply_filters' => 'Search',
         'reset_filters' => 'Reset',
-        'price_from' => 'Price From',
-        'duration' => 'Duration',
-        'destinations' => 'Destinations',
-        'view_details' => 'View Details',
+        'price_from' => 'Car Rate',
+        'car_rate_note' => 'Book by Vehicle: From $35 / 10 Hours',
+        'duration' => 'Suggested Duration',
+        'destinations' => 'Route Highlights',
+        'view_details' => 'View More',
         'book_whatsapp' => 'Book on WhatsApp',
-        'empty_title' => 'No matching packages found',
-        'empty_body' => 'No tour packages matched your current search or filter selection. Reset filters to view all available tours.',
-        'demo_notice' => 'Note: Displayed prices and itineraries are sample demonstration data and can be updated from the Admin Dashboard.',
+        'empty_title' => 'No matching tour ideas found',
+        'empty_body' => 'Try another keyword or reset filters to view all suggested Bali routes.',
+        'demo_notice' => 'Pricing applies per vehicle ($35 to $150 per 10 hours) rather than per route. Attraction tickets and meals are separate.',
     ],
 
-    // Package Detail Page
+    // Tour Idea Detail Page
     'package_detail' => [
-        'breadcrumb_packages' => 'Packages',
-        'overview' => 'Tour Overview',
-        'itinerary' => 'Destination Itinerary',
-        'included' => "What's Included",
-        'excluded' => "What's Excluded",
-        'pricing_tiers' => 'Indicative Rates by Group Size',
-        'important_notes' => 'Important Notes',
+        'breadcrumb_packages' => 'Tour Ideas',
+        'overview' => 'Route Overview',
+        'itinerary' => 'Suggested Stops & Timing',
+        'included' => 'Included in Car Charter',
+        'excluded' => 'Guest Expenses (On-Site)',
+        'pricing_tiers' => 'Pricing Applies Per Selected Vehicle',
+        'important_notes' => 'Charter & Route Notes',
         'faq' => 'Frequently Asked Questions',
-        'booking_card_title' => 'Reserve This Tour',
-        'booking_card_note' => 'No deposit required. Confirm availability and final pickup details directly via WhatsApp.',
-        'starting_from' => 'Starting From',
+        'booking_card_title' => 'Reserve a Car for This Route',
+        'booking_card_note' => 'No deposit required. Confirm vehicle selection and pickup time directly via WhatsApp.',
+        'starting_from' => 'Vehicle Rates',
         'book_now' => 'Book on WhatsApp',
-        'need_custom' => 'Need a custom pickup time or larger vehicle? Mention it in your WhatsApp message.',
+        'need_custom' => 'Routes are completely flexible. Discuss stop timings with your driver on the day.',
+    ],
+
+    // Things to Do Page
+    'things_to_do' => [
+        'page_title' => 'Things to Do in Bali',
+        'page_subtitle' => 'Practical travel guides, scenic route tips, and family-friendly activity ideas to explore comfortably with a private car and driver.',
+        'articles' => [
+            [
+                'tag' => 'Driver Guide',
+                'title' => 'How to Beat Bali Traffic Between Canggu, Ubud & Uluwatu',
+                'summary' => 'Depart before 08:30 AM for southern beaches or central Ubud, cluster nearby stops in one region per day, and let an experienced local driver choose calmer shortcut roads.',
+                'image' => 'images/packages/uluwatu-southern.jpg',
+                'route' => 'cars.index',
+                'cta' => 'Book a Car & Driver',
+            ],
+            [
+                'tag' => 'Cultural Highlights',
+                'title' => 'Ubud Terraces, Coffee Plantations & Heritage Courtyards',
+                'summary' => 'Pair morning light at Tegallalang Rice Terraces with local coffee tasting in Ubud highlands, Tirta Empul courtyard walks, and relaxed halal dining stops along the ridge.',
+                'image' => 'images/packages/ubud-highlights.jpg',
+                'route' => 'tour-ideas.index',
+                'cta' => 'See Ubud Tour Ideas',
+            ],
+            [
+                'tag' => 'Coastal Sunsets',
+                'title' => 'Uluwatu Cliffside Views & Jimbaran Bay Dinner',
+                'summary' => 'Combine Melasti Beach and Padang Padang coastal cliffs in the afternoon with sunset viewpoints at Uluwatu and seaside dinner along Jimbaran Bay.',
+                'image' => 'images/hero/uluwatu-sunset.jpg',
+                'route' => 'tour-ideas.index',
+                'cta' => 'See South Bali Routes',
+            ],
+            [
+                'tag' => 'Family Comfort',
+                'title' => 'Choosing the Right Vehicle for Families & Groups',
+                'summary' => 'For 4 passengers, Avanza/Xenia Facelift or Suzuki XL7 keeps costs at $35/10h. Families seeking extra cabin comfort choose Innova Reborn ($50) or Zenix ($60), while groups book Hiace ($75-$90) or VIP Alphard ($150).',
+                'image' => 'images/cars/toyota-alphard.jpg',
+                'route' => 'cars.index',
+                'cta' => 'Compare All 7 Vehicles',
+            ],
+        ],
     ],
 
     // Cars Page
@@ -239,14 +305,14 @@ return [
     // About Page
     'about' => [
         'page_title' => 'About Arabian Star Bali',
-        'page_subtitle' => 'Private sightseeing tours, chauffeur-driven car rentals, and airport transfers across the island of Bali.',
+        'page_subtitle' => 'Private sightseeing tour ideas and chauffeur-driven car rentals across the island of Bali.',
         'intro_title' => 'Company Introduction',
         'intro_body' => 'Arabian Star Bali is a Bali-based private tour and ground transport service focused on welcoming international visitors, with dedicated attention to guests traveling from the Middle East. We arrange private vehicles with drivers so families, couples, and groups can travel across the island at their own pace.',
         'services_title' => 'Our Services',
         'services_items' => [
-            'Private full-day Bali sightseeing tours tailored to Ubud, Uluwatu, Kintamani, and coastal sights.',
-            'Airport pickup and drop-off transfers between I Gusti Ngurah Rai International Airport and Bali accommodations.',
-            'Daily private car rental with driver for dining, shopping, villa transfers, and custom routes.',
+            'Private full-day Bali car charter with driver and fuel included (10 hours per day).',
+            'Flexible Tour Ideas covering Ubud, Uluwatu, Kintamani, Bedugul, and Nusa Penida.',
+            'Daily private car rental for dining, shopping, villa transfers, and custom routes.',
             'Multi-day private transport plans covering multiple regions of Bali.',
         ],
         'commitment_title' => 'Our Commitment',
@@ -256,7 +322,7 @@ return [
         'comfort_title' => 'Comfortable Journey',
         'comfort_body' => 'Traveling in private air-conditioned transport allows you to set your own departure hour, keep luggage securely in the vehicle, and enjoy Bali coastlines and highlands without navigating unfamiliar traffic.',
         'cta_title' => 'Plan Your Bali Itinerary',
-        'cta_body' => 'Browse sample tour packages or reach our team directly on WhatsApp to request a tailored quote.',
+        'cta_body' => 'Explore our Tour Ideas and fleet rates or reach our team directly on WhatsApp to request a tailored trip.',
     ],
 
     // Airport Transfer Page
@@ -299,24 +365,24 @@ return [
             [
                 'number' => '01',
                 'title' => 'Send Your Request',
-                'description' => 'Choose a tour package, airport transfer zone, or private vehicle, then message us on WhatsApp with your travel date, guest count, and pickup hotel.',
+                'description' => 'Choose a private vehicle from Book a Car and pick your favorite Tour Ideas, then message us on WhatsApp with your travel date, guest count, and pickup hotel.',
             ],
             [
                 'number' => '02',
-                'title' => 'Receive Your Quote',
-                'description' => 'Our coordinator reviews your route and group size, confirms vehicle availability, and sends a clear total price and pickup confirmation.',
+                'title' => 'Receive Your Confirmation',
+                'description' => 'Our coordinator reviews your route and group size, confirms vehicle availability, and sends a clear vehicle rate and pickup confirmation.',
             ],
             [
                 'number' => '03',
                 'title' => 'Enjoy Your Trip',
-                'description' => 'Your driver meets you at your hotel or airport arrival hall on schedule. Settle payment directly in cash to the driver.',
+                'description' => 'Your driver meets you at your hotel or villa lobby on schedule. Settle payment directly in cash to the driver.',
             ],
         ],
         'policies_title' => 'Booking Policies & Guest Assurances',
         'policies' => [
             [
                 'title' => 'No Deposit Required',
-                'detail' => 'Standard day tours, private car rentals, and airport transfers can be reserved via WhatsApp confirmation without advance online card payments.',
+                'detail' => 'Private car charters and custom tour routes can be reserved via WhatsApp confirmation without advance online card payments.',
             ],
             [
                 'title' => 'Free Changes and Cancellation',
