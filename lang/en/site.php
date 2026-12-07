@@ -29,8 +29,8 @@ return [
     ],
 
     'tour_band' => [
-        'summary' => 'Plan your own itinerary or choose one of our curated day tours across Ubud, Uluwatu, Kintamani, and Nusa Penida. Your driver helps recommend timing so you get the most out of your day.',
-        'cta' => 'Explore Tour Packages',
+        'summary' => 'Choose the vehicle size that matches your family or group. Every 10-hour car charter includes a professional English/Indonesian-speaking driver, fuel, and air-conditioned comfort.',
+        'cta' => 'View Full Fleet & Rates',
     ],
 
     'drivers' => [
@@ -43,7 +43,7 @@ return [
     'nav' => [
         'home' => 'Home',
         'packages' => 'Packages',
-        'cars' => 'Cars',
+        'cars' => 'Our Cars',
         'gallery' => 'Gallery',
         'about' => 'About Us',
         'contact' => 'Contact',
@@ -57,62 +57,55 @@ return [
 
     // Hero
     'hero' => [
-        'headline' => 'Discover Bali in Comfort & Luxury',
-        'subheadline' => 'Experience the beauty of Bali with our private tours, comfortable vehicles, and professional drivers.',
-        'cta_packages' => 'Explore Our Packages',
+        'headline' => 'Rent a Car with Driver in Bali',
+        'subheadline' => 'Travel anywhere across Bali for 10 hours with driver and fuel included. Clean private vehicles from $35 per day.',
+        'cta_packages' => 'View Fleet & Rates',
         'cta_whatsapp' => 'Book on WhatsApp',
         'image_alt' => 'Uluwatu cliffside temple overlooking the Indian Ocean in Bali at golden sunset',
         'points' => [
             'No Deposit Required',
             'Pay Cash to Driver',
-            'Fuel & Parking Included',
+            'Driver & Fuel Included',
         ],
     ],
 
     // Services
     'services' => [
         'section_label' => 'Our Services',
-        'heading' => 'Private Travel Services Across Bali',
-        'subheading' => 'Tailored private transportation and guided day excursions arranged around your pace and schedule.',
-        'explore_more' => 'Explore More',
+        'heading' => 'Private Car Charter Services in Bali',
+        'subheading' => 'Dedicated air-conditioned vehicles with courteous private drivers tailored around your pickup time and schedule.',
+        'explore_more' => 'View Vehicles',
         'items' => [
             [
-                'title' => 'Private Bali Tour',
-                'description' => 'Curated full-day itineraries across Ubud, Uluwatu, Kintamani, and Nusa Penida with a private driver.',
-                'image' => 'images/packages/ubud-highlights.jpg',
-                'route' => 'packages.index',
-                'params' => ['category' => 'bali_full_day'],
+                'title' => 'Private Car with Driver (10 Hours)',
+                'description' => 'Daily charter with clean family MPVs and SUVs, unlimited island mileage within service hours, and flexible pickup.',
+                'image' => 'images/cars/toyota-avanza.jpg',
+                'route' => 'cars.index',
+                'params' => [],
             ],
             [
-                'title' => 'Airport Transfer',
-                'description' => 'Direct pickup and drop-off at Ngurah Rai International Airport with flight tracking and luggage assistance.',
+                'title' => 'Airport Pickup & Drop-Off',
+                'description' => 'Punctual private transfer at I Gusti Ngurah Rai International Airport with flight tracking and luggage assistance.',
                 'image' => 'images/services/airport-transfer.jpg',
                 'route' => 'airport-transfer.index',
                 'params' => [],
             ],
             [
-                'title' => 'Private Car Rental',
-                'description' => 'Air-conditioned MPVs, executive minivans, and VIP vehicles rented with a dedicated Bali chauffeur.',
+                'title' => 'Group Vans & VIP Alphard',
+                'description' => 'Spacious Toyota Hiace Commuter, Hiace Premio minibuses, and executive Toyota Alphard for larger families and VIPs.',
                 'image' => 'images/cars/toyota-alphard.jpg',
                 'route' => 'cars.index',
                 'params' => [],
             ],
-            [
-                'title' => 'Multi-Day Tour',
-                'description' => 'Coordinated multi-day Bali itineraries combining highlands, cultural sites, and coastal resorts.',
-                'image' => 'images/packages/bali-multiday.jpg',
-                'route' => 'packages.index',
-                'params' => ['category' => 'multi_day'],
-            ],
         ],
     ],
 
-    // Popular Packages
+    // Homepage Fleet Grid
     'home_packages' => [
-        'section_label' => 'Curated Itineraries',
-        'heading' => 'Popular Tour Packages',
-        'subheading' => 'Sample rates below are for demonstration and can be customized to your hotel location and group size.',
-        'view_all' => 'View All Packages',
+        'section_label' => 'Fleet & Rates',
+        'heading' => 'Our Fleet & 10-Hour Rates',
+        'subheading' => 'Rates below are per vehicle for a 10-hour private charter with driver and fuel included.',
+        'view_all' => 'View All Vehicles',
     ],
 
     // Why Choose Us

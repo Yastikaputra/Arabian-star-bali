@@ -66,8 +66,8 @@
                 @php
                     $navLinks = [
                         ['route' => 'home', 'label' => __('site.nav.home'), 'match' => 'home'],
-                        ['route' => 'packages.index', 'label' => __('site.nav.packages'), 'match' => 'packages.*'],
                         ['route' => 'cars.index', 'label' => __('site.nav.cars'), 'match' => 'cars.*'],
+                        ['route' => 'airport-transfer.index', 'label' => __('site.nav.airport_transfer'), 'match' => 'airport-transfer.*'],
                         ['route' => 'gallery.index', 'label' => __('site.nav.gallery'), 'match' => 'gallery.*'],
                         ['route' => 'about', 'label' => __('site.nav.about'), 'match' => 'about'],
                         ['route' => 'contact.index', 'label' => __('site.nav.contact'), 'match' => 'contact.*'],
@@ -252,10 +252,6 @@
                     </a>
                 @endforeach
                 <div class="my-2 border-t border-[#E8DFCE]"></div>
-                <a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}"
-                   class="min-h-[44px] px-4 py-2.5 rounded-[4px] text-sm font-medium flex items-center text-[#5A503E] hover:text-[#7A5406] hover:bg-[#FAF6EC]">
-                    {{ __('site.nav.airport_transfer') }}
-                </a>
                 <a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}"
                    class="min-h-[44px] px-4 py-2.5 rounded-[4px] text-sm font-medium flex items-center text-[#5A503E] hover:text-[#7A5406] hover:bg-[#FAF6EC]">
                     {{ __('site.nav.how_to_book') }}
@@ -403,8 +399,8 @@
                     <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.quick_links') }}</h2>
                     <ul class="space-y-2.5 text-[#5A503E]">
                         <li><a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.home') }}</a></li>
-                        <li><a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.packages') }}</a></li>
                         <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.cars') }}</a></li>
+                        <li><a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.airport_transfer') }}</a></li>
                         <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
                         <li><a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.how_to_book') }}</a></li>
                         <li><a href="{{ route('about', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.about') }}</a></li>
@@ -417,10 +413,9 @@
                     <div>
                         <h2 class="font-heading text-xl text-[#7A5406] mb-4 tracking-wide">{{ __('site.footer.our_services') }}</h2>
                         <ul class="space-y-2.5 text-[#5A503E]">
-                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale, 'category' => 'bali_full_day']) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.0.title') }}</a></li>
+                            <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.0.title') }}</a></li>
                             <li><a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.1.title') }}</a></li>
                             <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.2.title') }}</a></li>
-                            <li><a href="{{ route('packages.index', ['locale' => $currentLocale, 'category' => 'multi_day']) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.services.items.3.title') }}</a></li>
                         </ul>
                     </div>
                     <div class="pt-2 border-t border-[#E8DFCE] space-y-2">
@@ -457,8 +452,6 @@
         {{-- Gold Accent Strip --}}
         <div class="bg-[#E0B34E] text-[#1D180F] py-2.5 px-4 text-center text-xs sm:text-sm font-medium">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.packages') }}</a>
-                <span aria-hidden="true">-</span>
                 <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.cars') }}</a>
                 <span aria-hidden="true">-</span>
                 <a href="{{ route('airport-transfer.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.airport_transfer') }}</a>
@@ -466,6 +459,8 @@
                 <a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.how_to_book') }}</a>
                 <span aria-hidden="true">-</span>
                 <a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.gallery') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('contact.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.contact') }}</a>
             </div>
         </div>
 

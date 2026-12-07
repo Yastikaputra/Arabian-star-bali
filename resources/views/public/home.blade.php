@@ -57,7 +57,7 @@
                     </svg>
                     <span>{{ __('site.hero.cta_whatsapp') }}</span>
                 </a>
-                <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="btn-gold">
+                <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold">
                     {{ __('site.hero.cta_packages') }}
                 </a>
             </div>
@@ -122,11 +122,11 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach(__('site.services.items') as $service)
                     <article data-reveal class="group flex flex-col bg-white text-center">
                         <a href="{{ route($service['route'], array_merge(['locale' => $currentLocale], $service['params'])) }}"
-                           class="block aspect-[4/3] rounded-[10px] overflow-hidden mb-4">
+                           class="block aspect-[4/3] rounded-[10px] overflow-hidden mb-4 border border-[#EFE8D8]">
                             <img
                                 src="{{ asset($service['image']) }}"
                                 alt="{{ $service['title'] }}"
@@ -152,7 +152,7 @@
         </div>
     </section>
 
-    {{-- 6. Popular Tour Packages + Bronze CTA Band --}}
+    {{-- 6. Our Car Fleet & Daily Rates + Bronze CTA Band --}}
     <section class="bg-[#FAF6EC] border-t border-[#ECE4D3] py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
@@ -163,28 +163,13 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                @foreach($popularPackages as $package)
-                    <x-package-card :package="$package" :locale="$currentLocale" />
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                @foreach($vehicles as $vehicle)
+                    <x-vehicle-card :vehicle="$vehicle" :locale="$currentLocale" />
                 @endforeach
             </div>
 
-            {{-- Bali Destination Photo Collage (matching balihiredriver.com tour showcase strip) --}}
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12" data-reveal>
-                @foreach([
-                    ['src' => 'images/packages/ubud-highlights.jpg', 'alt' => 'Tegallalang Ubud'],
-                    ['src' => 'images/packages/kintamani-volcano.jpg', 'alt' => 'Mount Batur Kintamani'],
-                    ['src' => 'images/packages/nusa-penida-west.jpg', 'alt' => 'Kelingking Beach Nusa Penida'],
-                    ['src' => 'images/gallery/tirta-empul.jpg', 'alt' => 'Tirta Empul Bali'],
-                ] as $destImg)
-                    <a href="{{ route('gallery.index', ['locale' => $currentLocale, 'category' => 'bali_destinations']) }}"
-                       class="block bg-white p-1.5 shadow-[0_3px_14px_rgba(43,36,24,0.12)] transition-transform duration-300 hover:-translate-y-1">
-                        <img src="{{ asset($destImg['src']) }}" alt="{{ $destImg['alt'] }}" width="1000" height="747" loading="lazy" class="w-full aspect-[4/3] object-cover">
-                    </a>
-                @endforeach
-            </div>
-
-            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto mt-8">
+            <p class="text-center text-sm sm:text-base text-[#4A4235] leading-relaxed max-w-3xl mx-auto mt-10">
                 {{ __('site.tour_band.summary') }}
             </p>
         </div>
@@ -192,7 +177,7 @@
 
     <div class="bg-[#7A5406] py-7">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
+            <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
                 {{ __('site.tour_band.cta') }}
             </a>
         </div>

@@ -18,10 +18,9 @@ class PublicController extends Controller
 {
     public function home(): View
     {
-        $popularPackages = TourPackage::active()
-            ->orderByDesc('is_popular')
+        $vehicles = Vehicle::active()
             ->orderBy('sort_order')
-            ->limit(4)
+            ->orderBy('id')
             ->get();
 
         $reviews = Review::active()
@@ -33,74 +32,17 @@ class PublicController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.home', compact('popularPackages', 'reviews', 'drivers'));
+        return view('public.home', compact('vehicles', 'reviews', 'drivers'));
     }
 
-    public function packages(Request $request): View
+    public function packages(string $locale): RedirectResponse
     {
-        $query = TourPackage::active();
-
-        $category = $request->string('category')->toString();
-        if ($category !== '' && array_key_exists($category, TourPackage::CATEGORIES)) {
-            $query->where('category', $category);
-        }
-
-        $search = trim($request->string('q')->toString());
-        if ($search !== '') {
-            $like = '%' . $search . '%';
-            $query->where(function ($q) use ($like) {
-                $q->where('title_en', 'like', $like)
-                    ->orWhere('title_ar', 'like', $like)
-                    ->orWhere('destinations_en', 'like', $like)
-                    ->orWhere('destinations_ar', 'like', $like)
-                    ->orWhere('short_description_en', 'like', $like)
-                    ->orWhere('short_description_ar', 'like', $like);
-            });
-        }
-
-        $duration = $request->string('duration')->toString();
-        if ($duration === 'one_way') {
-            $query->where('duration_hours', '<=', 4);
-        } elseif ($duration === 'full_day') {
-            $query->whereBetween('duration_hours', [5, 16]);
-        } elseif ($duration === 'multi_day') {
-            $query->where('duration_hours', '>=', 24);
-        }
-
-        $sort = $request->string('sort')->toString();
-        if ($sort === 'price_asc') {
-            $query->orderBy('price_idr', 'asc');
-        } elseif ($sort === 'price_desc') {
-            $query->orderBy('price_idr', 'desc');
-        } else {
-            $query->orderBy('sort_order', 'asc');
-        }
-
-        $packages = $query->get();
-
-        return view('public.packages', [
-            'packages' => $packages,
-            'activeCategory' => $category,
-            'searchQuery' => $search,
-            'activeDuration' => $duration,
-            'activeSort' => $sort,
-        ]);
+        return redirect()->route('cars.index', ['locale' => $locale], 301);
     }
 
-    public function packageShow(string $locale, string $slug): View
+    public function packageShow(string $locale): RedirectResponse
     {
-        $package = TourPackage::active()
-            ->where('slug', $slug)
-            ->firstOrFail();
-
-        $relatedPackages = TourPackage::active()
-            ->where('id', '!=', $package->id)
-            ->orderByDesc('is_popular')
-            ->orderBy('sort_order')
-            ->limit(3)
-            ->get();
-
-        return view('public.package-detail', compact('package', 'relatedPackages'));
+        return redirect()->route('cars.index', ['locale' => $locale], 301);
     }
 
     public function cars(): View
@@ -185,14 +127,12 @@ class PublicController extends Controller
 
     public function sitemap(): Response
     {
-        $packages = TourPackage::active()->orderBy('sort_order')->get();
         $staticRoutes = [
             'home',
-            'packages.index',
             'cars.index',
+            'airport-transfer.index',
             'gallery.index',
             'about',
-            'airport-transfer.index',
             'how-to-book',
             'contact.index',
         ];
@@ -201,9 +141,6 @@ class PublicController extends Controller
         foreach (['en', 'ar'] as $loc) {
             foreach ($staticRoutes as $routeName) {
                 $urls[] = route($routeName, ['locale' => $loc]);
-            }
-            foreach ($packages as $pkg) {
-                $urls[] = route('packages.show', ['locale' => $loc, 'slug' => $pkg->slug]);
             }
         }
 

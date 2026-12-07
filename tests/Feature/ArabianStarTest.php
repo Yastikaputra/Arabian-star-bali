@@ -37,8 +37,6 @@ class ArabianStarTest extends TestCase
     {
         $paths = [
             '',
-            '/packages',
-            '/packages/ubud-highlights-day-tour',
             '/cars',
             '/gallery',
             '/about',
@@ -62,32 +60,30 @@ class ArabianStarTest extends TestCase
 
     public function test_language_switcher_preserves_current_route_and_query(): void
     {
-        $response = $this->get('/en/packages?category=bali_full_day');
+        $response = $this->get('/en/gallery?category=bali_destinations');
         $response->assertStatus(200);
-        $response->assertSee('/ar/packages?category=bali_full_day', false);
+        $response->assertSee('/ar/gallery?category=bali_destinations', false);
     }
 
-    public function test_packages_filtering_sorting_and_empty_state(): void
+    public function test_packages_routes_redirect_to_fleet_cars_page(): void
     {
-        $filtered = $this->get('/en/packages?category=nusa_penida&sort=price_asc');
-        $filtered->assertStatus(200);
-        $filtered->assertSee('Nusa Penida West Tour');
-        $filtered->assertDontSee('Ubud Highlights Day Tour');
-
-        $empty = $this->get('/en/packages?q=nonexistent-tour-xyz');
-        $empty->assertStatus(200);
-        $empty->assertSee('No matching packages found');
+        $this->get('/en/packages')->assertStatus(301)->assertRedirect('/en/cars');
+        $this->get('/ar/packages')->assertStatus(301)->assertRedirect('/ar/cars');
+        $this->get('/en/packages/ubud-highlights-day-tour')->assertStatus(301)->assertRedirect('/en/cars');
     }
 
-    public function test_package_detail_renders_whatsapp_booking_link(): void
+    public function test_homepage_focuses_on_fleet_without_destination_tour_pricing(): void
     {
-        $response = $this->get('/en/packages/ubud-highlights-day-tour');
+        $response = $this->get('/en');
         $response->assertStatus(200);
-        $response->assertSee('Ubud Highlights Day Tour');
+        $response->assertSee('Our Fleet &amp; 10-Hour Rates', false);
+        $response->assertSee('Avanza / Xenia Facelift');
+        $response->assertSee('$35');
         $response->assertSee('https://wa.me/6281238836262?text=', false);
         $response->assertSee('Arabianstarbali@gmail.com');
         $response->assertSee('+6281238836262');
-        $response->assertSee('Tegallalang Rice Terrace');
+        $response->assertDontSee('Popular Tour Packages');
+        $response->assertDontSee('Ubud Highlights Day Tour');
     }
 
     public function test_cars_page_lists_all_seven_client_vehicles_and_prices(): void
@@ -155,19 +151,20 @@ class ArabianStarTest extends TestCase
         $response = $this->get('/sitemap.xml');
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/xml');
-        $response->assertSee('/en/packages/ubud-highlights-day-tour', false);
-        $response->assertSee('/ar/packages/ubud-highlights-day-tour', false);
+        $response->assertSee('/en/cars', false);
+        $response->assertSee('/ar/cars', false);
+        $response->assertDontSee('/packages/', false);
     }
 
     public function test_currency_defaults_to_usd_in_en_and_ar_and_supports_switching(): void
     {
         $enHome = $this->get('/en');
         $enHome->assertStatus(200);
-        $enHome->assertSee('$47'); // 750,000 IDR / 16,000
+        $enHome->assertSee('$35');
 
         $arHome = $this->get('/ar');
         $arHome->assertStatus(200);
-        $arHome->assertSee('47 دولار');
+        $arHome->assertSee('35 دولار');
 
         $this->from('/en/cars')->get('/currency/SAR')->assertRedirect('/en/cars');
         $this->get('/en/cars')->assertSee('SAR ');

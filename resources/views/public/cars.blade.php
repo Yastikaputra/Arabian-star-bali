@@ -22,66 +22,7 @@
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 @foreach($vehicles as $vehicle)
-                    @php
-                        $name = $vehicle->localized('name', $currentLocale);
-                        $category = $vehicle->localized('category', $currentLocale);
-                        $passengers = $vehicle->localized('passenger_capacity', $currentLocale);
-                        $luggage = $vehicle->localized('luggage_capacity', $currentLocale);
-                        $transmission = $vehicle->localized('transmission', $currentLocale);
-                        $facilities = $vehicle->localized('facilities', $currentLocale) ?? [];
-                        $priceUnit = $vehicle->localized('price_unit', $currentLocale);
-                        $waUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::vehicleMessage($name, $category, $currentLocale));
-                    @endphp
-                    <article data-reveal class="group flex flex-col bg-white border border-[#E5DEC9] rounded-[6px] overflow-hidden">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-white border-b border-[#EFE8D8]">
-                            <img
-                                src="{{ $vehicle->imageUrl() }}"
-                                alt="{{ $name }} - {{ $category }}"
-                                width="1000"
-                                height="747"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            >
-                            <span class="absolute top-3 start-3 px-3 py-1 rounded-[4px] bg-[#7A5406]/95 text-xs font-medium text-[#F3D88A]">
-                                {{ $category }}
-                            </span>
-                        </div>
-
-                        <div class="flex-1 flex flex-col p-6 text-center">
-                            <h2 class="font-heading text-2xl text-[#2B2418] mb-1.5">{{ $name }}</h2>
-
-                            <p class="font-heading text-xl font-semibold text-[#7A5406]">
-                                {{ $vehicle->formattedPrice() }} <span class="text-xs font-sans font-normal text-[#5A503E]">/ {{ $priceUnit }}</span>
-                            </p>
-
-                            <div class="w-20 h-[2px] bg-[#E0B34E] mx-auto my-4" aria-hidden="true"></div>
-
-                            <div class="space-y-1.5 text-sm text-[#3A3122] mb-6">
-                                <p><span class="text-[#6B6251]">{{ __('site.cars.half_day_label') }}:</span> {{ __('site.cars.half_day_value') }}</p>
-                                <p><span class="text-[#6B6251]">{{ __('site.cars.overtime_label') }}:</span> {{ __('site.cars.overtime_value') }}</p>
-                                <p><span class="text-[#6B6251]">{{ __('site.cars.passengers') }}:</span> <strong>{{ $passengers }}</strong></p>
-                                <p><span class="text-[#6B6251]">{{ __('site.cars.luggage') }}:</span> <strong>{{ $luggage }}</strong></p>
-                                <p><span class="text-[#6B6251]">{{ __('site.cars.transmission') }}:</span> {{ $transmission }}</p>
-                                <p class="font-medium text-[#7A5406]">{{ __('site.cars.included_note') }}</p>
-                                @if(!empty($facilities))
-                                    <p class="text-xs text-[#5A503E] pt-1">
-                                        {{ implode(' · ', $facilities) }}
-                                    </p>
-                                @endif
-                            </div>
-
-                            <div class="mt-auto pt-2">
-                                <a href="{{ $waUrl }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   data-wa-track="vehicle_card"
-                                   data-wa-item="{{ $name }}"
-                                   class="btn-bronze w-full uppercase">
-                                    {{ __('site.cars.book_car') }}
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+                    <x-vehicle-card :vehicle="$vehicle" :locale="$currentLocale" />
                 @endforeach
             </div>
 

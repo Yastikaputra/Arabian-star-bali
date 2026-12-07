@@ -45,7 +45,7 @@
                    class="btn-bronze">
                     {{ __('site.how_to_book.cta_button') }}
                 </a>
-                <a href="{{ route('packages.index', ['locale' => $currentLocale]) }}" class="btn-gold">
+                <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold">
                     {{ __('site.hero.cta_packages') }}
                 </a>
             </div>
