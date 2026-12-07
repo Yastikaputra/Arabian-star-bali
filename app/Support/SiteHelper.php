@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\WebsiteSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class SiteHelper
 {
@@ -29,9 +30,21 @@ class SiteHelper
     public static function activeCurrency(?string $locale = null): string
     {
         $locale = $locale ?? app()->getLocale();
-        $sessionCurrency = session('currency');
+        $request = request();
+
+        $queryCurrency = strtoupper((string) $request->query('currency', ''));
+        if ($queryCurrency && in_array($queryCurrency, self::CURRENCIES, true)) {
+            return $queryCurrency;
+        }
+
+        $sessionCurrency = strtoupper((string) session('currency', ''));
         if ($sessionCurrency && in_array($sessionCurrency, self::CURRENCIES, true)) {
             return $sessionCurrency;
+        }
+
+        $cookieCurrency = strtoupper((string) $request->cookie('arabian_currency', ''));
+        if ($cookieCurrency && in_array($cookieCurrency, self::CURRENCIES, true)) {
+            return $cookieCurrency;
         }
 
         $default = strtoupper((string) WebsiteSetting::val('default_currency', $locale, 'USD'));
@@ -47,6 +60,16 @@ class SiteHelper
             'AED' => max(1.0, (float) WebsiteSetting::val('aed_rate_idr', 'en', 4350)),
             default => 1.0,
         };
+    }
+
+    public static function formatFromVehicleRateNote(int $idrAmount = 560000, ?string $locale = null): string
+    {
+        $locale = $locale ?? app()->getLocale();
+        $formatted = self::formatPrice($idrAmount, null, $locale);
+
+        return $locale === 'ar'
+            ? "الحجز حسب السيارة: ابتداءً من {$formatted} / 10 ساعات"
+            : "Book by Vehicle: From {$formatted} / 10 Hours";
     }
 
     public static function formatIdr(int|string $amount): string

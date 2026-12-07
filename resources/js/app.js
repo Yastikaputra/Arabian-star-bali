@@ -24,8 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const brandSub = siteHeader.querySelector('[data-brand-sub]');
         const headerTones = siteHeader.querySelectorAll('[data-header-tone]');
         const headerChevrons = siteHeader.querySelectorAll('[data-header-chevron]');
-        const headerDivider = siteHeader.querySelector('[data-header-divider]');
-        const headerWaLink = document.getElementById('header-wa-link');
         const menuToggle = document.getElementById('mobile-menu-toggle');
 
         const syncHeader = () => {
@@ -50,14 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.classList.remove('text-white/80');
                     el.classList.add('text-[#7A5406]');
                 });
-                if (headerDivider) {
-                    headerDivider.classList.remove('bg-white/25');
-                    headerDivider.classList.add('bg-[#E2D8C3]');
-                }
-                if (headerWaLink) {
-                    headerWaLink.classList.remove('text-[#F3D88A]', 'hover:text-white');
-                    headerWaLink.classList.add('text-[#7A5406]', 'hover:text-[#2B2418]');
-                }
                 if (brandTitle) {
                     brandTitle.classList.remove('text-[#F3D88A]');
                     brandTitle.classList.add('text-[#7A5406]');
@@ -90,14 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.classList.add('text-white/80');
                     el.classList.remove('text-[#7A5406]');
                 });
-                if (headerDivider) {
-                    headerDivider.classList.add('bg-white/25');
-                    headerDivider.classList.remove('bg-[#E2D8C3]');
-                }
-                if (headerWaLink) {
-                    headerWaLink.classList.add('text-[#F3D88A]', 'hover:text-white');
-                    headerWaLink.classList.remove('text-[#7A5406]', 'hover:text-[#2B2418]');
-                }
                 if (brandTitle) {
                     brandTitle.classList.add('text-[#F3D88A]');
                     brandTitle.classList.remove('text-[#7A5406]');
@@ -117,7 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
         syncHeader();
     }
 
-    // 3. Language & Currency Dropdown Toggles (Accessible + Outside click + Escape)
+    // 3. Language & Currency Dropdown Toggles (Accessible + Outside click + Escape + Mutual Exclusion)
+    const dropdownRegistry = [];
     const setupDropdown = (btnId, menuId, wrapperId) => {
         const btn = document.getElementById(btnId);
         const menu = document.getElementById(menuId);
@@ -130,9 +113,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (restoreFocus) btn.focus();
         };
 
+        dropdownRegistry.push({ menu, close });
+
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = !menu.classList.contains('hidden');
+            dropdownRegistry.forEach((entry) => {
+                if (entry.menu !== menu) entry.close(false);
+            });
             if (isOpen) {
                 close(false);
             } else {

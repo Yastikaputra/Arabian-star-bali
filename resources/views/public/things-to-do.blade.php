@@ -31,7 +31,18 @@
                             {{ $article['title'] }}
                         </h2>
                         <p class="text-sm sm:text-base text-[#4A4235] leading-relaxed mb-6 flex-1">
-                            {{ $article['summary'] }}
+                            {{ strtr($article['summary'], [
+                                '$35' => \App\Support\SiteHelper::formatPrice(560000),
+                                '$50' => \App\Support\SiteHelper::formatPrice(800000),
+                                '$60' => \App\Support\SiteHelper::formatPrice(960000),
+                                '$75-$90' => \App\Support\SiteHelper::formatPrice(1200000) . '-' . \App\Support\SiteHelper::formatPrice(1440000),
+                                '$150' => \App\Support\SiteHelper::formatPrice(2400000),
+                                '35 دولار' => \App\Support\SiteHelper::formatPrice(560000),
+                                '50 دولار' => \App\Support\SiteHelper::formatPrice(800000),
+                                '60 دولار' => \App\Support\SiteHelper::formatPrice(960000),
+                                '75-90 دولار' => \App\Support\SiteHelper::formatPrice(1200000) . '-' . \App\Support\SiteHelper::formatPrice(1440000),
+                                '150 دولار' => \App\Support\SiteHelper::formatPrice(2400000),
+                            ]) }}
                         </p>
                         <div class="pt-4 border-t border-[#EFE8D8] flex flex-wrap items-center justify-between gap-3">
                             <a href="{{ route($article['route'], ['locale' => $currentLocale]) }}" class="btn-gold">

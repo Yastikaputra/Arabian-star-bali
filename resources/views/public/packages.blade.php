@@ -5,7 +5,9 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 class="font-heading text-3xl sm:text-4xl text-[#7A5406]">{{ __('site.packages.page_title') }}</h1>
             <div class="section-divider"></div>
-            <p class="text-sm sm:text-base text-[#4A4235] max-w-2xl mx-auto mt-5 leading-relaxed">{{ __('site.packages.page_subtitle') }}</p>
+            <p class="text-sm sm:text-base text-[#4A4235] max-w-2xl mx-auto mt-5 leading-relaxed">
+                {{ strtr(__('site.packages.page_subtitle'), ['$35' => \App\Support\SiteHelper::formatPrice(560000), '35 دولار' => \App\Support\SiteHelper::formatPrice(560000)]) }}
+            </p>
         </div>
     </section>
 
@@ -68,7 +70,7 @@
         </form>
 
         <div class="text-xs sm:text-sm text-[#5A503E] border border-[#E8DFCE] bg-[#FAF6EC] rounded-[4px] px-4 py-3 mb-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>{{ __('site.packages.demo_notice') }}</span>
+            <span>{{ strtr(__('site.packages.demo_notice'), ['$35' => \App\Support\SiteHelper::formatPrice(560000), '$150' => \App\Support\SiteHelper::formatPrice(2400000), '35 إلى 150 دولار' => \App\Support\SiteHelper::formatPrice(560000) . ' إلى ' . \App\Support\SiteHelper::formatPrice(2400000)]) }}</span>
             <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="font-semibold text-[#7A5406] hover:underline shrink-0">
                 {{ __('site.hero.cta_packages') }} &rarr;
             </a>

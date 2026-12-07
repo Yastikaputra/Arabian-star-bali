@@ -91,8 +91,8 @@
                 ] as $hourKey => $dayLabel)
                     <div>
                         <label for="{{ $hourKey }}" class="block text-xs text-[#A79F8B] mb-1.5">{{ $dayLabel }}</label>
-                        <input id="{{ $hourKey }}" type="text" name="settings[{{ $hourKey }}][en]" value="{{ $settings[$hourKey]->value_en ?? '08:00 - 16:00' }}"
-                               placeholder="08:00 - 16:00"
+                        <input id="{{ $hourKey }}" type="text" name="settings[{{ $hourKey }}][en]" value="{{ $settings[$hourKey]->value_en ?? '09:00 - 21:00' }}"
+                               placeholder="09:00 - 21:00"
                                class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                     </div>
                 @endforeach

@@ -169,7 +169,7 @@
                     <div>
                         <span class="block text-xs uppercase tracking-[0.14em] text-[#666666] mb-1">{{ __('site.package_detail.starting_from') }}</span>
                         <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="block font-heading text-2xl font-semibold text-[#8A6008] hover:underline">
-                            {{ __('site.packages.car_rate_note') }}
+                            {{ \App\Support\SiteHelper::formatFromVehicleRateNote(560000, $currentLocale) }}
                         </a>
                         <p class="text-xs text-[#555555] mt-1">{{ $duration }}</p>
                     </div>

@@ -85,12 +85,21 @@ class ArabianStarTest extends TestCase
         $response->assertSee('Things to Do');
         $response->assertSee('Rental &amp; Booking Policies', false);
         $response->assertSee('Our Team Drivers');
+        $response->assertSee('09:00 - 21:00');
         $response->assertSee('https://wa.me/6281238836262?text=', false);
         $response->assertSee('Arabianstarbali@gmail.com');
         $response->assertSee('+6281238836262');
+        $response->assertDontSee('id="header-wa-link"', false);
         $response->assertDontSee('Airport Transfer');
         $response->assertDontSee('Popular Tour Packages');
         $response->assertDontSee('$47');
+
+        $html = $response->getContent();
+        $thingsPos = strpos($html, '/en/things-to-do');
+        $galleryPos = strpos($html, '/en/gallery');
+        $this->assertNotFalse($thingsPos);
+        $this->assertNotFalse($galleryPos);
+        $this->assertLessThan($galleryPos, $thingsPos);
     }
 
     public function test_tour_ideas_and_detail_pages_show_routes_without_fake_route_pricing(): void
@@ -194,11 +203,35 @@ class ArabianStarTest extends TestCase
         $arCars->assertStatus(200);
         $arCars->assertSee('35 دولار');
 
-        $this->from('/en/cars')->get('/currency/SAR')->assertRedirect('/en/cars');
-        $this->get('/en/cars')->assertSee('SAR ');
+        $this->from('/en/cars')->get('/currency/SAR?redirect=' . urlencode('/en/cars'))->assertRedirect('/en/cars');
+        $this->get('/en/cars')->assertSee('SAR 131');
+        $this->get('/en/tour-ideas')->assertSee('SAR 131');
 
-        $this->from('/ar/cars')->get('/currency/IDR')->assertRedirect('/ar/cars');
+        $this->from('/ar/cars')->get('/currency/AED?redirect=' . urlencode('/ar/cars'))->assertRedirect('/ar/cars');
+        $this->get('/ar/cars')->assertSee('129 د.إ');
+
+        $this->from('/ar/cars')->get('/currency/IDR?redirect=' . urlencode('/ar/cars'))->assertRedirect('/ar/cars');
         $this->get('/ar/cars')->assertSee('560,000 روبية');
+
+        $this->get('/en/cars?currency=USD')->assertStatus(200)->assertSee('$35');
+    }
+
+    public function test_gallery_includes_imported_guest_photos_and_admin_zip_import_ui(): void
+    {
+        $gallery = $this->get('/en/gallery');
+        $gallery->assertStatus(200);
+        $gallery->assertSee('images/gallery/guest-01.jpg', false);
+        $gallery->assertSee('images/gallery/guest-18.jpg', false);
+        $gallery->assertDontSee('Tirta Empul Sacred Courtyard');
+        $gallery->assertDontSee('Uluwatu Cliffside Sunset');
+        $this->assertEquals(18, GalleryItem::count());
+
+        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
+        $this->actingAs($admin)
+            ->get('/admin/gallery')
+            ->assertStatus(200)
+            ->assertSee('Bulk Import (.ZIP)')
+            ->assertSee('Family Departure Assistance in Bali');
     }
 
     public function test_admin_authentication_and_crud_operations(): void
@@ -454,7 +487,7 @@ class ArabianStarTest extends TestCase
         $this->get('/en')
             ->assertSee('2506260017445')
             ->assertSee('Jl. Kubu Anyar, Gg. Widuri No. 9b, Kuta, Bali, Indonesia')
-            ->assertSee('08:00 - 16:00')
+            ->assertSee('09:00 - 21:00')
             ->assertSee('Facebook')
             ->assertSee('YouTube')
             ->assertSee('TikTok')

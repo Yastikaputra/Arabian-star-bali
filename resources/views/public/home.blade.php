@@ -3,6 +3,8 @@
 @section('content')
     @php
         $waGeneralUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::generalMessage($currentLocale));
+        $fromRate = \App\Support\SiteHelper::formatPrice(560000);
+        $maxRate = \App\Support\SiteHelper::formatPrice(2400000);
     @endphp
 
     {{-- 1. Full-Bleed Scenic Hero Banner (with transparent header floating over top) --}}
@@ -24,7 +26,7 @@
                 {{ __('site.hero.headline') }}
             </h1>
             <p class="text-base sm:text-2xl text-[#F3D88A] font-medium leading-snug max-w-2xl mx-auto mb-5 drop-shadow">
-                {{ __('site.hero.subheadline') }}
+                {{ strtr(__('site.hero.subheadline'), ['$35' => $fromRate, '35 دولار' => $fromRate]) }}
             </p>
             <p class="text-xs sm:text-sm text-white/95 tracking-wide">
                 {{ implode('  *  ', __('site.hero.points')) }}
@@ -67,7 +69,7 @@
     {{-- 3. Fleet Collage Showcase + Value & Booking Policy + BOOK A CAR NOW Band (matching balihiredriver.com) --}}
     <section class="bg-white pb-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
                 @foreach([
                     ['src' => 'images/cars/toyota-avanza.jpg', 'name' => 'Avanza / Xenia Facelift'],
                     ['src' => 'images/cars/suzuki-xl7.jpg', 'name' => 'Suzuki XL7'],
@@ -77,7 +79,7 @@
                     ['src' => 'images/cars/toyota-alphard.jpg', 'name' => 'Toyota Alphard'],
                 ] as $carImg)
                     <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}"
-                       class="block bg-white p-2 border border-[#ECE4D3] shadow-[0_3px_14px_rgba(43,36,24,0.08)] transition-transform duration-300 hover:-translate-y-1">
+                       class="block bg-white p-2.5 border border-[#ECE4D3] rounded-[6px] shadow-[0_3px_14px_rgba(43,36,24,0.08)] transition-transform duration-300 hover:-translate-y-1">
                         <img src="{{ asset($carImg['src']) }}" alt="{{ $carImg['name'] }}" width="1000" height="750" loading="lazy" class="w-full aspect-[4/3] object-cover">
                     </a>
                 @endforeach
@@ -89,7 +91,7 @@
         </div>
     </section>
 
-    <div class="bg-[#7A5406] py-7">
+    <div class="bg-[#7A5406] py-5">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
                 {{ __('site.fleet_band.cta') }}
@@ -140,7 +142,7 @@
         </div>
     </section>
 
-    <div class="bg-[#7A5406] py-7">
+    <div class="bg-[#7A5406] py-5">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}" class="btn-gold uppercase">
                 {{ __('site.tour_band.cta') }}
@@ -163,7 +165,9 @@
                 @foreach(__('site.policies_home.items') as $policy)
                     <div data-reveal class="bg-white border border-[#E5DEC9] rounded-[6px] p-6 flex flex-col">
                         <h3 class="font-heading text-lg text-[#7A5406] mb-2">{{ $policy['title'] }}</h3>
-                        <p class="text-sm text-[#4A4235] leading-relaxed">{{ $policy['detail'] }}</p>
+                        <p class="text-sm text-[#4A4235] leading-relaxed">
+                            {{ strtr($policy['detail'], ['$35' => $fromRate, '$150' => $maxRate, '35 إلى 150 دولار' => "{$fromRate} إلى {$maxRate}"]) }}
+                        </p>
                     </div>
                 @endforeach
             </div>

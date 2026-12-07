@@ -83,6 +83,85 @@ class GalleryController extends Controller
         return back()->with('status', 'Gallery item updated.');
     }
 
+    public function importZip(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'category' => ['required', 'string', 'in:' . implode(',', array_keys(GalleryItem::CATEGORIES))],
+            'title_prefix_en' => ['nullable', 'string', 'max:120'],
+            'title_prefix_ar' => ['nullable', 'string', 'max:120'],
+            'zip_file' => ['required', 'file', 'mimes:zip', 'max:30720'],
+        ]);
+
+        if (! class_exists(\ZipArchive::class)) {
+            return back()->withErrors(['zip_file' => 'ZIP extraction is not enabled on this PHP runtime.']);
+        }
+
+        $zip = new \ZipArchive();
+        if ($zip->open($request->file('zip_file')->getRealPath()) !== true) {
+            return back()->withErrors(['zip_file' => 'Unable to open uploaded ZIP archive.']);
+        }
+
+        $targetDir = public_path('images/gallery/uploads');
+        if (! is_dir($targetDir)) {
+            @mkdir($targetDir, 0755, true);
+        }
+
+        $nextOrder = ((int) GalleryItem::max('sort_order')) + 1;
+        $imported = 0;
+        $prefixEn = trim((string) ($validated['title_prefix_en'] ?? 'Guest Moment'));
+        $prefixAr = trim((string) ($validated['title_prefix_ar'] ?? 'لحظات ضيوف بالي'));
+        $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $entryName = $zip->getNameIndex($i);
+            if (! $entryName || str_ends_with($entryName, '/') || str_contains($entryName, '__MACOSX')) {
+                continue;
+            }
+
+            $ext = strtolower(pathinfo($entryName, PATHINFO_EXTENSION));
+            if (! in_array($ext, $allowedExt, true)) {
+                continue;
+            }
+
+            $stream = $zip->getStream($entryName);
+            if (! $stream) {
+                continue;
+            }
+
+            $contents = stream_get_contents($stream);
+            fclose($stream);
+            if ($contents === false || $contents === '') {
+                continue;
+            }
+
+            $safeName = 'zip-' . date('YmdHis') . '-' . ($i + 1) . '-' . \Illuminate\Support\Str::random(5) . '.' . ($ext === 'jpeg' ? 'jpg' : $ext);
+            if (is_writable($targetDir)) {
+                file_put_contents($targetDir . DIRECTORY_SEPARATOR . $safeName, $contents);
+                $publicRelPath = 'images/gallery/uploads/' . $safeName;
+            } else {
+                \Illuminate\Support\Facades\Storage::disk('public')->put('uploads/gallery/' . $safeName, $contents);
+                $publicRelPath = 'storage/uploads/gallery/' . $safeName;
+            }
+
+            $num = $imported + 1;
+            GalleryItem::create([
+                'category' => $validated['category'],
+                'title_en' => "{$prefixEn} #{$num}",
+                'title_ar' => "{$prefixAr} #{$num}",
+                'caption_en' => null,
+                'caption_ar' => null,
+                'image' => $publicRelPath,
+                'is_active' => true,
+                'sort_order' => $nextOrder++,
+            ]);
+            $imported++;
+        }
+
+        $zip->close();
+
+        return back()->with('status', "{$imported} gallery photo(s) imported from ZIP archive.");
+    }
+
     public function destroy(GalleryItem $gallery): RedirectResponse
     {
         $gallery->delete();

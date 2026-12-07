@@ -21,6 +21,14 @@ class SetLocale
             $locale = 'ar';
         }
 
+        if ($request->filled('currency')) {
+            $queryCurr = strtoupper((string) $request->query('currency'));
+            if (in_array($queryCurr, SiteHelper::CURRENCIES, true)) {
+                session(['currency' => $queryCurr]);
+                \Illuminate\Support\Facades\Cookie::queue('arabian_currency', $queryCurr, 60 * 24 * 30, '/', null, $request->isSecure(), true);
+            }
+        }
+
         App::setLocale($locale);
         URL::defaults(['locale' => $locale]);
 
@@ -29,6 +37,9 @@ class SetLocale
         View::share('siteSettings', WebsiteSetting::getAllMap());
         View::share('activeCurrency', SiteHelper::activeCurrency($locale));
 
-        return $next($request);
+        $response = $next($request);
+        $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+
+        return $response;
     }
 }

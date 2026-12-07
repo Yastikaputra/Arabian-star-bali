@@ -45,15 +45,15 @@
             </p>
         @endif
 
-        <div class="mt-auto pt-4 border-t border-[#EFE8D8] mb-4">
+        <div class="mt-auto pt-4 border-t border-[#EFE8D8] mb-3.5">
             <a href="{{ route('cars.index', ['locale' => $locale]) }}" class="block text-xs text-[#7A5406] font-semibold hover:underline">
-                {{ __('site.packages.car_rate_note') }}
+                {{ \App\Support\SiteHelper::formatFromVehicleRateNote(560000, $locale) }}
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
             <a href="{{ route('tour-ideas.show', ['locale' => $locale, 'slug' => $package->slug]) }}"
-               class="btn-gold w-full">
+               class="btn-gold w-full !px-3 !py-2 !min-h-[36px] !text-xs">
                 {{ __('site.packages.view_details') }}
             </a>
             <a href="{{ $waUrl }}"
@@ -61,7 +61,7 @@
                rel="noopener noreferrer"
                data-wa-track="tour_idea_card"
                data-wa-item="{{ $title }}"
-               class="btn-bronze w-full">
+               class="btn-bronze w-full !px-3 !py-2 !min-h-[36px] !text-xs">
                 {{ __('site.packages.book_whatsapp') }}
             </a>
         </div>

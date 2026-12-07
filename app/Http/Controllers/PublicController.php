@@ -212,12 +212,27 @@ class PublicController extends Controller
             ->header('Content-Type', 'application/xml');
     }
 
-    public function switchCurrency(string $currency): RedirectResponse
+    public function switchCurrency(Request $request, string $currency): RedirectResponse
     {
+        $currency = strtoupper($currency);
         if (in_array($currency, \App\Support\SiteHelper::CURRENCIES, true)) {
             session(['currency' => $currency]);
+            \Illuminate\Support\Facades\Cookie::queue(
+                'arabian_currency',
+                $currency,
+                60 * 24 * 30,
+                '/',
+                null,
+                $request->isSecure(),
+                true
+            );
         }
 
-        return back();
+        $redirectTo = (string) $request->query('redirect', '');
+        $response = ($redirectTo !== '' && str_starts_with($redirectTo, '/') && ! str_starts_with($redirectTo, '//'))
+            ? redirect($redirectTo)
+            : back();
+
+        return $response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 }

@@ -68,8 +68,8 @@
                         ['route' => 'home', 'label' => __('site.nav.home'), 'match' => 'home'],
                         ['route' => 'cars.index', 'label' => __('site.nav.cars'), 'match' => 'cars.*'],
                         ['route' => 'tour-ideas.index', 'label' => __('site.nav.tour_ideas'), 'match' => 'tour-ideas.*'],
-                        ['route' => 'gallery.index', 'label' => __('site.nav.gallery'), 'match' => 'gallery.*'],
                         ['route' => 'things-to-do.index', 'label' => __('site.nav.things_to_do'), 'match' => 'things-to-do.*'],
+                        ['route' => 'gallery.index', 'label' => __('site.nav.gallery'), 'match' => 'gallery.*'],
                         ['route' => 'contact.index', 'label' => __('site.nav.contact'), 'match' => 'contact.*'],
                     ];
                 @endphp
@@ -86,7 +86,7 @@
                 @endforeach
             </nav>
 
-            {{-- Clean Flat Controls: Currency, Language Flag, WhatsApp Link, Mobile Menu --}}
+            {{-- Clean Flat Controls: Currency, Language Flag, Mobile Menu --}}
             <div class="flex items-center gap-3 sm:gap-4 shrink-0">
                 <div class="relative hidden sm:block" id="currency-dropdown-wrapper">
                     <button id="currency-dropdown-btn"
@@ -113,7 +113,7 @@
                             'AED' => ['en' => 'AED (د.إ)', 'ar' => 'AED (د.إ)'],
                             'IDR' => ['en' => 'IDR (Rp)', 'ar' => 'IDR (روبية)'],
                         ] as $currCode => $currLabels)
-                            <a href="{{ route('currency.switch', ['currency' => $currCode]) }}"
+                            <a href="{{ route('currency.switch', ['currency' => $currCode, 'redirect' => request()->getRequestUri()]) }}"
                                role="menuitem"
                                class="min-h-[38px] px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-medium hover:bg-[#FAF6EC] {{ ($activeCurrency ?? 'USD') === $currCode ? 'bg-[#FAF6EC] text-[#7A5406] font-semibold' : '' }}">
                                 <span>{{ $currLabels[$currentLocale] ?? $currLabels['en'] }}</span>
@@ -198,20 +198,6 @@
                     </div>
                 </div>
 
-                <span data-header-divider class="hidden sm:inline-block h-4 w-px transition-colors {{ $isHome ? 'bg-white/25' : 'bg-[#E2D8C3]' }}" aria-hidden="true"></span>
-
-                <a id="header-wa-link"
-                   href="{{ $waGeneralUrl }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   data-wa-track="navbar"
-                   class="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-1 py-1.5 text-sm font-semibold transition-colors border-b border-transparent hover:border-[#E0B34E] {{ $isHome ? 'text-[#F3D88A] hover:text-white' : 'text-[#7A5406] hover:text-[#2B2418]' }}">
-                    <svg class="w-4 h-4 shrink-0 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12.031 2C6.506 2 2 6.477 2 12c0 1.773.465 3.504 1.349 5.025L2.04 21.86l4.96-1.298A9.978 9.978 0 0012.031 22C17.556 22 22 17.523 22 12S17.556 2 12.031 2zm5.826 14.212c-.244.688-1.425 1.318-1.976 1.396-.503.073-1.158.104-1.87-.124-.432-.137-.987-.32-1.703-.629-2.996-1.292-4.953-4.307-5.103-4.507-.15-.2-1.219-1.622-1.219-3.095 0-1.472.77-2.196 1.044-2.495.274-.299.597-.374.796-.374.199 0 .398.002.573.01.184.009.43-.07.672.512.244.588.834 2.033.908 2.182.075.15.125.324.025.524-.1.2-.15.324-.299.499-.149.175-.314.391-.448.524-.15.15-.306.312-.131.612.174.3.776 1.28 1.666 2.074 1.145 1.021 2.11 1.337 2.409 1.487.299.15.473.125.647-.075.174-.2.747-.873.946-1.172.199-.3.398-.25.672-.15.274.1 1.742.822 2.041.972.299.15.498.225.572.349.075.125.075.724-.169 1.412z"/>
-                    </svg>
-                    <span>{{ __('site.nav.book_whatsapp') }}</span>
-                </a>
-
                 <button id="mobile-menu-toggle"
                         type="button"
                         aria-expanded="false"
@@ -269,7 +255,7 @@
                     </p>
                     <div class="grid grid-cols-4 gap-1.5">
                         @foreach(\App\Support\SiteHelper::CURRENCIES as $currCode)
-                            <a href="{{ route('currency.switch', ['currency' => $currCode]) }}"
+                            <a href="{{ route('currency.switch', ['currency' => $currCode, 'redirect' => request()->getRequestUri()]) }}"
                                class="min-h-[38px] inline-flex items-center justify-center rounded-[4px] border text-xs font-semibold {{ ($activeCurrency ?? 'USD') === $currCode ? 'bg-[#E0B34E] text-[#1D180F] border-[#E0B34E]' : 'bg-[#FAF6EC] text-[#2B2418] border-[#E5DEC9]' }}">
                                 {{ $currCode }}
                             </a>
@@ -405,8 +391,8 @@
                         <li><a href="{{ route('home', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.home') }}</a></li>
                         <li><a href="{{ route('cars.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.cars') }}</a></li>
                         <li><a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.tour_ideas') }}</a></li>
-                        <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
                         <li><a href="{{ route('things-to-do.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.things_to_do') }}</a></li>
+                        <li><a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.gallery') }}</a></li>
                         <li><a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.how_to_book') }}</a></li>
                         <li><a href="{{ route('about', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.about') }}</a></li>
                         <li><a href="{{ route('contact.index', ['locale' => $currentLocale]) }}" class="hover:text-[#7A5406] transition-colors">{{ __('site.nav.contact') }}</a></li>
@@ -446,7 +432,7 @@
                         @foreach($workingDays as $hourKey => $dayLabel)
                             <div class="flex items-center justify-between gap-4">
                                 <dt class="text-[#7A5406] font-medium">{{ $dayLabel }}</dt>
-                                <dd class="text-[#2B2418] font-medium" dir="ltr">{{ \App\Models\WebsiteSetting::val($hourKey, $currentLocale, '08:00 - 16:00') }}</dd>
+                                <dd class="text-[#2B2418] font-medium" dir="ltr">{{ \App\Models\WebsiteSetting::val($hourKey, $currentLocale, '09:00 - 21:00') }}</dd>
                             </div>
                         @endforeach
                     </dl>
@@ -461,9 +447,9 @@
                 <span aria-hidden="true">-</span>
                 <a href="{{ route('tour-ideas.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.tour_ideas') }}</a>
                 <span aria-hidden="true">-</span>
-                <a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.gallery') }}</a>
-                <span aria-hidden="true">-</span>
                 <a href="{{ route('things-to-do.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.things_to_do') }}</a>
+                <span aria-hidden="true">-</span>
+                <a href="{{ route('gallery.index', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.gallery') }}</a>
                 <span aria-hidden="true">-</span>
                 <a href="{{ route('how-to-book', ['locale' => $currentLocale]) }}" class="hover:underline">{{ __('site.nav.how_to_book') }}</a>
             </div>

@@ -39,6 +39,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('airport-zones', AirportZoneController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::patch('airport-zones/{airportZone}/toggle-active', [AirportZoneController::class, 'toggleActive'])->name('airport-zones.toggle-active');
 
+        Route::post('gallery/import-zip', [GalleryController::class, 'importZip'])->name('gallery.import-zip');
         Route::resource('gallery', GalleryController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::patch('gallery/{gallery}/toggle-active', [GalleryController::class, 'toggleActive'])->name('gallery.toggle-active');
 
