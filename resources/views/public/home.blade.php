@@ -69,7 +69,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 @foreach([
-                    ['src' => 'images/cars/toyota-avanza.jpg', 'name' => 'Toyota Avanza'],
+                    ['src' => 'images/cars/toyota-avanza.jpg', 'name' => 'Avanza / Xenia Facelift'],
                     ['src' => 'images/cars/toyota-innova-zenix.jpg', 'name' => 'Toyota Innova Zenix'],
                     ['src' => 'images/cars/toyota-hiace-premio.jpg', 'name' => 'Toyota Hiace Premio'],
                     ['src' => 'images/cars/toyota-alphard.jpg', 'name' => 'Toyota Alphard'],

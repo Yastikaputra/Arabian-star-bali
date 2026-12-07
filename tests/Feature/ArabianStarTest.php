@@ -90,19 +90,26 @@ class ArabianStarTest extends TestCase
         $response->assertSee('Tegallalang Rice Terrace');
     }
 
-    public function test_cars_page_lists_all_six_seeded_vehicles(): void
+    public function test_cars_page_lists_all_seven_client_vehicles_and_prices(): void
     {
         $response = $this->get('/en/cars');
         $response->assertStatus(200);
         foreach ([
-            'Toyota Avanza',
+            'Avanza / Xenia Facelift',
+            'Suzuki XL7',
             'Toyota Innova Reborn',
             'Toyota Innova Zenix',
             'Toyota Hiace Commuter',
             'Toyota Hiace Premio',
             'Toyota Alphard',
-        ] as $carName) {
-            $response->assertSee($carName);
+            '$35',
+            '$50',
+            '$60',
+            '$75',
+            '$90',
+            '$150',
+        ] as $expected) {
+            $response->assertSee($expected);
         }
     }
 
@@ -166,7 +173,7 @@ class ArabianStarTest extends TestCase
         $this->get('/en/cars')->assertSee('SAR ');
 
         $this->from('/ar/cars')->get('/currency/IDR')->assertRedirect('/ar/cars');
-        $this->get('/ar/cars')->assertSee('650,000 روبية');
+        $this->get('/ar/cars')->assertSee('560,000 روبية');
     }
 
     public function test_admin_authentication_and_crud_operations(): void

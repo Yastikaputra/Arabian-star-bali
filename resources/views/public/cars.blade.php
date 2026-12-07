@@ -33,7 +33,7 @@
                         $waUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::vehicleMessage($name, $category, $currentLocale));
                     @endphp
                     <article data-reveal class="group flex flex-col bg-white border border-[#E5DEC9] rounded-[6px] overflow-hidden">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-[#FAF6EC]">
+                        <div class="relative aspect-[4/3] overflow-hidden bg-white border-b border-[#EFE8D8]">
                             <img
                                 src="{{ $vehicle->imageUrl() }}"
                                 alt="{{ $name }} - {{ $category }}"
