@@ -55,6 +55,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::put('account/password', [AuthController::class, 'updatePassword'])->name('account.password');
     });
 });
 

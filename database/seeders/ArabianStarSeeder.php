@@ -29,11 +29,13 @@ class ArabianStarSeeder extends Seeder
 
     private function seedAdmin(): void
     {
+        User::query()->where('email', 'admin@arabianstarbali.example')->delete();
+
         User::query()->updateOrCreate(
-            ['email' => 'admin@arabianstarbali.example'],
+            ['email' => 'admin@gmail.com'],
             [
                 'name' => 'Arabian Star Admin',
-                'password' => Hash::make('ArabianStar2026!'),
+                'password' => Hash::make('password123'),
                 'email_verified_at' => now(),
             ]
         );

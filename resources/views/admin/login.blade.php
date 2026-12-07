@@ -25,7 +25,7 @@
             <div>
                 <label for="email" class="block text-xs text-[#A79F8B] mb-1.5">Email</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
-                       placeholder="admin@arabianstarbali.example"
+                       placeholder="you@example.com"
                        class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA] focus:border-[#F3D88A]">
             </div>
 
@@ -47,12 +47,6 @@
                 Sign In
             </button>
         </form>
-
-        <div class="mt-6 pt-5 border-t border-[#E0B34E]/15 text-xs text-[#A79F8B] space-y-1">
-            <p>Demo admin credentials (change password in production):</p>
-            <p class="text-[#EFE9DA]">Email: <code class="text-[#F3D88A]">admin@arabianstarbali.example</code></p>
-            <p class="text-[#EFE9DA]">Password: <code class="text-[#F3D88A]">ArabianStar2026!</code></p>
-        </div>
     </main>
 </body>
 </html>

@@ -248,4 +248,44 @@
             </button>
         </div>
     </form>
+
+    {{-- Admin Account & Password Update --}}
+    <form method="POST" action="{{ route('admin.account.password') }}" class="mt-8 space-y-5 bg-[#0B0A08] border border-[#E0B34E]/25 rounded-xl p-6 sm:p-8">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <h2 class="font-heading text-xl text-[#F3D88A] border-b border-[#E0B34E]/20 pb-2">Admin Account &amp; Change Password</h2>
+            <p class="text-xs text-[#A79F8B] mt-2">Update your login email or password. Enter your current password to confirm changes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="admin-email" class="block text-xs text-[#A79F8B] mb-1.5">Admin Login Email *</label>
+                <input id="admin-email" type="email" name="email" value="{{ old('email', auth()->user()->email) }}" required
+                       class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+            </div>
+            <div>
+                <label for="current-password" class="block text-xs text-[#A79F8B] mb-1.5">Current Password *</label>
+                <input id="current-password" type="password" name="current_password" required autocomplete="current-password"
+                       class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+            </div>
+            <div>
+                <label for="new-password" class="block text-xs text-[#A79F8B] mb-1.5">New Password (min. 8 characters) *</label>
+                <input id="new-password" type="password" name="password" required minlength="8" autocomplete="new-password"
+                       class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+            </div>
+            <div>
+                <label for="confirm-password" class="block text-xs text-[#A79F8B] mb-1.5">Confirm New Password *</label>
+                <input id="confirm-password" type="password" name="password_confirmation" required minlength="8" autocomplete="new-password"
+                       class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+            </div>
+        </div>
+
+        <div class="flex justify-end pt-4 border-t border-[#E0B34E]/20">
+            <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-lg bg-[#E0B34E]/20 border border-[#E0B34E]/60 text-[#F3D88A] text-sm font-semibold hover:bg-[#E0B34E] hover:text-black transition-colors">
+                Update Password &amp; Email
+            </button>
+        </div>
+    </form>
 @endsection

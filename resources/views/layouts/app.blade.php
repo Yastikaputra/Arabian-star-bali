@@ -465,9 +465,8 @@
 
         {{-- Bottom Antique Bronze Copyright Bar --}}
         <div class="bg-[#7A5406] text-white py-4 px-4">
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <div class="max-w-7xl mx-auto flex items-center justify-center text-xs text-center">
                 <p>&copy; {{ date('Y') }} {{ \App\Models\WebsiteSetting::val('company_name', $currentLocale, 'Arabian Star Bali') }}. {{ __('site.footer.rights') }}</p>
-                <a href="{{ route('admin.login') }}" class="text-[#F3D88A] hover:underline">{{ __('site.footer.admin_link') }}</a>
             </div>
         </div>
     </footer>

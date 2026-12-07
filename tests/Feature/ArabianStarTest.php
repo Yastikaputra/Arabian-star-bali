@@ -232,8 +232,8 @@ class ArabianStarTest extends TestCase
         $gallery->assertDontSee('Uluwatu Cliffside Sunset');
         $this->assertEquals(18, GalleryItem::count());
 
-        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
-        $this->actingAs($admin)
+        $adminGallery = User::where('email', 'admin@gmail.com')->firstOrFail();
+        $this->actingAs($adminGallery)
             ->get('/admin/gallery')
             ->assertStatus(200)
             ->assertSee('Bulk Import (.ZIP)')
@@ -242,9 +242,44 @@ class ArabianStarTest extends TestCase
 
     public function test_admin_authentication_and_crud_operations(): void
     {
-        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->get('/en')
+            ->assertStatus(200)
+            ->assertDontSee('Admin Portal')
+            ->assertDontSee('/admin/login', false);
 
-        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
+        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->get('/admin/login')
+            ->assertStatus(200)
+            ->assertDontSee('password123')
+            ->assertDontSee('admin@gmail.com')
+            ->assertDontSee('Demo admin credentials');
+
+        $this->post('/admin/login', [
+            'email' => 'admin@gmail.com',
+            'password' => 'password123',
+        ])->assertRedirect('/admin');
+
+        $admin = User::where('email', 'admin@gmail.com')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->put('/admin/account/password', [
+                'email' => 'admin@gmail.com',
+                'current_password' => 'wrongpass',
+                'password' => 'newpass1234',
+                'password_confirmation' => 'newpass1234',
+            ])
+            ->assertSessionHasErrors('current_password');
+
+        $this->actingAs($admin)
+            ->put('/admin/account/password', [
+                'email' => 'admin@gmail.com',
+                'current_password' => 'password123',
+                'password' => 'newpass1234',
+                'password_confirmation' => 'newpass1234',
+            ])
+            ->assertRedirect();
+
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('newpass1234', $admin->fresh()->password));
 
         $this->actingAs($admin)
             ->get('/admin')
@@ -281,7 +316,7 @@ class ArabianStarTest extends TestCase
 
     public function test_admin_full_crud_for_all_resources(): void
     {
-        $admin = User::where('email', 'admin@arabianstarbali.example')->firstOrFail();
+        $admin = User::where('email', 'admin@gmail.com')->firstOrFail();
 
         // 1. Tour Packages CRUD
         $this->actingAs($admin)->get('/admin/packages')->assertStatus(200);
