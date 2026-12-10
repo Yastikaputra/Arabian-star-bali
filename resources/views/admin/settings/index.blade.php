@@ -51,9 +51,11 @@
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
                 </div>
                 <div>
-                    <label for="maps-url" class="block text-xs text-[#A79F8B] mb-1.5">Google Maps Embed URL</label>
+                    <label for="maps-url" class="block text-xs text-[#A79F8B] mb-1.5">Google Maps URL or &lt;iframe&gt; Embed Code</label>
                     <input id="maps-url" type="text" name="settings[google_maps_embed_url][en]" value="{{ $settings['google_maps_embed_url']->value_en ?? '' }}"
+                           placeholder="Paste Google Maps link, coordinates, or <iframe> code"
                            class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-black border border-[#E0B34E]/30 text-sm text-[#EFE9DA]">
+                    <p class="text-[11px] text-[#A79F8B] mt-1">Supports Google Maps share URLs or Share &rarr; Embed a map &lt;iframe&gt; code (auto-converted to embed format).</p>
                 </div>
                 <div>
                     <label for="addr-en" class="block text-xs text-[#A79F8B] mb-1.5">Office Address (EN)</label>

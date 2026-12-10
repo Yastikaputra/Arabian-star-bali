@@ -563,4 +563,36 @@ class ArabianStarTest extends TestCase
             ->assertSee('https://x.com/arabianstarbali', false)
             ->assertSee('https://youtube.com/@arabianstarbali', false);
     }
+
+    public function test_google_maps_url_normalization_in_admin_settings_and_contact(): void
+    {
+        $admin = User::where('email', 'admin@gmail.com')->firstOrFail();
+
+        $this->assertEquals(
+            'https://www.google.com/maps/embed?pb=!1m18!1m12',
+            \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl('<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12" width="600" height="450"></iframe>')
+        );
+
+        $this->assertEquals(
+            'https://maps.google.com/maps?q=-8.7278,115.1711&hl=en&z=15&output=embed',
+            \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl('https://www.google.com/maps/place/Kuta/@-8.7278,115.1711,17z/data=!3m1!4b1')
+        );
+
+        $this->actingAs($admin)->put('/admin/settings', [
+            'settings' => [
+                'google_maps_embed_url' => [
+                    'en' => '<iframe src="https://www.google.com/maps/embed?pb=!1m18!test" width="600"></iframe>',
+                ],
+            ],
+        ])->assertRedirect();
+
+        $this->assertEquals(
+            'https://www.google.com/maps/embed?pb=!1m18!test',
+            WebsiteSetting::val('google_maps_embed_url', 'en')
+        );
+
+        $this->get('/en/contact')
+            ->assertStatus(200)
+            ->assertSee('src="https://www.google.com/maps/embed?pb=!1m18!test"', false);
+    }
 }

@@ -8,7 +8,11 @@
         $legalEntity = \App\Models\WebsiteSetting::val('legal_entity_name', $currentLocale, 'PT. Arizen Wisata Nusantara');
         $businessNib = \App\Models\WebsiteSetting::val('business_nib', $currentLocale, '2506260017445');
         $legalAhu = \App\Models\WebsiteSetting::val('legal_ahu_number', $currentLocale, 'AHU-A000918.AH.01.31.Tahun 2026');
-        $mapsUrl = \App\Models\WebsiteSetting::val('google_maps_embed_url', 'en');
+        $rawMapsUrl = \App\Models\WebsiteSetting::val('google_maps_embed_url', 'en');
+        $mapsUrl = \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl($rawMapsUrl, $currentLocale);
+        if ($mapsUrl === '' && $address) {
+            $mapsUrl = \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl($address, $currentLocale);
+        }
         $waUrl = \App\Services\WhatsAppService::url(\App\Services\WhatsAppService::generalMessage($currentLocale));
     @endphp
 

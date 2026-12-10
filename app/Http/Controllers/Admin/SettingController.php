@@ -65,6 +65,17 @@ class SettingController extends Controller
                 $valEn = $validated['settings'][$key]['en'] ?? '';
                 $valAr = $validated['settings'][$key]['ar'] ?? $valEn;
 
+                if ($key === 'google_maps_embed_url' && trim((string) $valEn) !== '') {
+                    $normalizedEn = \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl($valEn, 'en', true);
+                    $normalizedAr = \App\Support\SiteHelper::normalizeGoogleMapsEmbedUrl($valAr, 'ar', true);
+                    if ($normalizedEn !== '') {
+                        $valEn = $normalizedEn;
+                    }
+                    if ($normalizedAr !== '') {
+                        $valAr = $normalizedAr;
+                    }
+                }
+
                 WebsiteSetting::query()->updateOrCreate(
                     ['key' => $key],
                     ['value_en' => $valEn, 'value_ar' => $valAr]
